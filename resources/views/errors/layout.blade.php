@@ -25,10 +25,10 @@
     <meta name="theme-color" content="#fff8f5">
     <title>{{ $status }} · {{ $heading }} | PawPaw</title>
     <link rel="icon" href="{{ asset('assets/pawpaw-logo.webp') }}" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('{{ asset('assets/fredoka-latin.woff2') }}') format('woff2'); }
-        @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('{{ asset('assets/nunito-latin.woff2') }}') format('woff2'); }
-        @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('{{ asset('assets/inter-latin.woff2') }}') format('woff2'); }
         :root { color-scheme: light; font-family: 'Inter', sans-serif; color: #263c34; background: #fff8f5; }
         * { box-sizing: border-box; }
         body { margin: 0; min-width: 280px; }
