@@ -14,14 +14,12 @@
                 </div>
                 @auth('client')
                     <p class="landing-entry-note">Pilih klinik dan layanan, lalu ajukan reservasi untuk si kesayangan.</p>
-                @else
-                    <p class="landing-entry-note">Masuk sebagai pelanggan untuk memilih klinik dan membuat reservasi.</p>
                 @endauth
             </div>
             <div class="landing-hero-visual" data-animate="fade-up" data-animate-delay="0.12">
                 <span class="landing-hero-halo" aria-hidden="true"></span>
                 <img src="{{ asset('assets/img/landing-pets-hero.webp') }}" alt="Anjing dan kucing, sahabat yang siap dirawat" width="1254" height="1254" fetchpriority="high">
-                <p class="landing-hero-caption" data-motion-once><flux:icon.check-badge class="size-5" aria-hidden="true" /> Mitra terverifikasi <span aria-hidden="true">&middot;</span> Jadwal lebih teratur</p>
+                <p class="landing-hero-caption" data-motion-once><flux:icon.check-badge class="size-5" aria-hidden="true" /> Dengan mitra terverifikasi</p>
             </div>
         </div>
         <div class="landing-trust-band">
@@ -38,9 +36,8 @@
     <section id="services" class="landing-section landing-services" aria-labelledby="services-heading">
         <div class="landing-wrap">
             <div class="landing-section-heading" data-animate="fade-up">
-                <p class="landing-eyebrow">Sesuai kebutuhan mereka</p>
+                <p class="landing-eyebrow">Kenali pilihan layanan kami</p>
                 <h2 id="services-heading" class="landing-heading">Lagi butuh perawatan apa<br><span>untuk si kesayangan?</span></h2>
-                <p>Mau periksa kesehatan, waktunya grooming, atau perlu tempat menginap? Kenali dulu pilihan layanannya.</p>
             </div>
             <div class="landing-service-grid">
                 @forelse ($categories as $category)
@@ -63,7 +60,6 @@
                 </svg>
             </div>
             <div>
-                <p class="landing-eyebrow">Lebih tenang merawatnya</p>
                 <h2 id="features-heading" class="landing-heading">Lebih mudah memilih.<br><span>Lebih siap datang.</span></h2>
                 <ul class="landing-benefits">
                     <li><flux:icon.magnifying-glass class="size-5" aria-hidden="true" /><div><h3>Cari berdasarkan kebutuhan</h3><p>Temukan mitra lewat nama, lokasi, dan kategori layanan.</p></div></li>
@@ -82,7 +78,7 @@
     <section id="how-it-works" class="landing-section landing-how" aria-labelledby="how-heading">
         @include('components.client.components.clinic-wave')
         <div class="landing-wrap">
-            <p class="landing-eyebrow">Tiga langkah sederhana</p>
+            <p class="landing-eyebrow">Hanya dengan tiga langkah</p>
             <h2 id="how-heading" class="landing-heading">Cari klinik, pilih jadwal,<br>lalu datang.</h2>
             <div class="landing-journey" data-motion-once>
                 <svg class="landing-journey-line" viewBox="0 0 1000 60" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 30C180 0 320 60 500 30S820 0 1000 30" pathLength="1" /></svg>

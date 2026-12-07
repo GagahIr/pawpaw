@@ -6,7 +6,6 @@
     <figcaption class="landing-preview-caption">
         <span class="landing-preview-label">{{ $audience === 'partner' ? 'Untuk tim klinik' : 'Sebelum kamu datang' }}</span>
         <h3>{{ $audience === 'partner' ? 'Layanan sampai reservasi, lebih mudah dipantau.' : 'Tahu pilihannya. Tahu langkah berikutnya.' }}</h3>
-        <p>Ilustrasi fitur PawPaw dengan data contoh.</p>
     </figcaption>
     @if ($audience === 'partner')
         <div class="landing-preview-toolbar"><span>PawPaw <span class="landing-preview-muted">/ Mitra</span></span><span class="landing-preview-example">Contoh</span></div>

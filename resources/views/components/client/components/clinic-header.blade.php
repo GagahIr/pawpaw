@@ -12,7 +12,7 @@
 <flux:header container class="border-b border-zinc-200 bg-white lg:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
     <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" aria-label="Buka navigasi" />
     <flux:brand href="{{ route('landing_page') }}" logo="{{ asset('assets/img/pawpaw-logo.webp') }}"
-        class="clinic-brand hidden lg:flex" />
+        class="clinic-brand {{ $isLandingPage ? 'flex' : 'hidden lg:flex' }}" />
     {{-- <flux:brand href="{{ route('landing_page') }}" logo="{{ asset('assets/img/pawpaw-logo.webp') }}" class="{{ $isClinicPage ? 'clinic-brand' : 'max-lg:hidden dark:hidden' }}" /> --}}
     <flux:navbar class="max-lg:hidden">
         @if ($clientUser && !$isLandingPage)
@@ -77,6 +77,7 @@
     @endif
 </flux:header>
 <flux:sidebar sticky collapsible="mobile"
+    x-on:click="if ($el.closest('.clinic-landing-shell') && $event.target.closest('a')?.hash && $el.hasAttribute('data-flux-sidebar-on-mobile')) { $dispatch('flux-sidebar-toggle') }"
     class="lg:hidden border-r border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
     <flux:sidebar.header>
         <flux:sidebar.brand href="{{ route('landing_page') }}" logo="{{ asset('assets/img/pawpaw-logo.webp') }}"

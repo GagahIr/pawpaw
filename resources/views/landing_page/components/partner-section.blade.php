@@ -2,7 +2,7 @@
     <div class="landing-wrap landing-partners">
         <div data-animate="fade-up">
             <p class="landing-eyebrow">Untuk pemilik bisnis pet care</p>
-            <h2 id="partners-heading" class="landing-heading">Bantu pelanggan menemukan klinikmu.<br><span>Reservasinya pun lebih tertata.</span></h2>
+            <h2 id="partners-heading" class="landing-heading">Bantu pelanggan menemukan klinikmu.<br><span>Pengelolaan reservasi jadi lebih tertata</span></h2>
             <p class="landing-description">Kenalkan layanan klinikmu ke pemilik hewan. Urusan layanan, jadwal, dan reservasi bisa kamu kelola dari satu tempat.</p>
             <ul class="landing-partner-benefits">
                 <li><flux:icon.check class="size-5" aria-hidden="true" /> Tampilkan profil klinik, layanan, dan harga</li>
