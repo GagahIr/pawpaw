@@ -27,6 +27,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/datamart_csv
+export.py
 
 # Playwright
 node_modules/
