@@ -24,6 +24,13 @@ $app = require $root.'/bootstrap/app.php';
 $app->useStoragePath($runtime.'/storage');
 $app->make(Kernel::class)->bootstrap();
 Vite::useHotFile($runtime.'/unused-vite.hot');
+if (getenv('PAWPAW_E2E_OWNER_WORKFLOWS') === '1') {
+    // Livewire selects this disk whenever APP_ENV=testing, including browser requests.
+    // Use a real local disk shared by the PHP workers, contained within the test runtime.
+    config(['filesystems.disks.tmp-for-tests' => [
+        'driver' => 'local', 'root' => $runtime.'/storage/app/uploads', 'throw' => true,
+    ]]);
+}
 if (! $app->environment('testing') || config('database.default') !== $expectedConnection
     || config('database.connections.'.$expectedConnection.'.database') !== $expectedDatabase
     || config('database.connections.'.$expectedConnection.'.url')) {

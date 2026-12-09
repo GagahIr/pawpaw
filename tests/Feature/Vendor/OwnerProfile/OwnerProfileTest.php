@@ -29,7 +29,10 @@ class OwnerProfileTest extends TestCase
 
         config(['app.key' => 'base64:'.base64_encode(str_repeat('a', 32)), 'app.domain' => 'localhost']);
 
-        $this->vendor = Vendor::factory()->create();
+        $this->vendor = Vendor::factory()->create([
+            'status_verification' => 'approved', 'status_subscription' => 'active',
+            'subscription_expired_at' => now()->addMonth(),
+        ]);
         app('vendor.context')->set($this->vendor);
         URL::defaults(['subdomain' => $this->vendor->slug]);
 

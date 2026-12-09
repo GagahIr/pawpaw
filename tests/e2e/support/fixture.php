@@ -11,9 +11,11 @@ use App\Models\Vendor;
 use App\Models\VendorServiceItem;
 use App\Models\VendorStaff;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\Concerns\CreatesClientBookingData;
 use Tests\Concerns\CreatesOwnerManagementData;
+use Tests\Concerns\CreatesOwnerWorkflowData;
 
 if (PHP_SAPI !== 'cli') {
     throw new RuntimeException('Test fixtures may only run from the CLI.');
@@ -56,6 +58,59 @@ if (in_array($mode, ['owner-management', 'owner-management-empty'], true)) {
         'previousEnd' => now()->subMonthNoOverflow()->endOfMonth()->toDateString(),
         'monday' => now()->next('Monday')->toDateString(), 'sunday' => now()->next('Sunday')->toDateString(),
     ], JSON_THROW_ON_ERROR);
+    exit;
+}
+if ($mode === 'owner-test-image') {
+    $image = imagecreatetruecolor(16, 16);
+    ob_start();
+    imagepng($image);
+    echo json_encode(['base64' => base64_encode(ob_get_clean())], JSON_THROW_ON_ERROR);
+    exit;
+}
+if ($mode === 'owner-workflows' || $mode === 'owner-workflows-no-staff') {
+    $workflow = new class
+    {
+        use CreatesOwnerWorkflowData;
+    };
+    $data = $workflow->createOwnerWorkflowFixture();
+    if ($mode === 'owner-workflows-no-staff') {
+        VendorStaff::where('user_id', $data['frontOffice']->id)->delete();
+        $data['frontOffice']->delete();
+    }
+    $records = [];
+    foreach ($data['records'] as $code => $statuses) {
+        foreach ($statuses as $status => $record) {
+            $records[$code][$status] = ['id' => $record->id, 'clientId' => $record->userClient->user_id,
+                'email' => $record->userClient->user->email, 'password' => 'Passw0rd123',
+                'phone' => $record->userClient->user->phone_number];
+        }
+    }
+    echo json_encode(['vendorId' => $data['vendor']->id, 'slug' => $data['vendor']->slug,
+        'vendorName' => $data['vendor']->name, 'base' => 'http://'.$data['vendor']->slug.'.localhost:8765',
+        'owner' => ['id' => $data['owner']->id, 'email' => $data['owner']->email, 'password' => 'Passw0rd123'],
+        'frontOffice' => ['email' => $data['frontOffice']->email, 'password' => 'Passw0rd123'],
+        'client' => ['email' => $data['client']->email, 'password' => 'Passw0rd123'],
+        'records' => $records, 'suffix' => strtolower(Str::random(10)), 'pendingDate' => now()->addDays(3)->toDateString(),
+        'items' => collect(['CLI' => 'Clinic', 'HTL' => 'Pet Hotel', 'GRM' => 'Grooming'])->mapWithKeys(fn ($category, $code): array => [
+            $code => $data['services'][$category]->vendorServiceItems()->orderBy('id')->pluck('id')->all(),
+        ]),
+        'duplicateVendor' => Vendor::factory()->create()->only(['name', 'email', 'contact']),
+    ], JSON_THROW_ON_ERROR);
+    exit;
+}
+if ($mode === 'inspect-owner-workflows') {
+    $vendor = Vendor::findOrFail((int) ($argv[2] ?? 0));
+    app('vendor.context')->set($vendor);
+    $records = [];
+    foreach (['CLI' => BookingClinic::class, 'HTL' => BookingPetHotel::class, 'GRM' => BookingGrooming::class] as $code => $model) {
+        $records[$code] = $model::all()->map(fn ($record): array => $record->only(['id', 'status', 'user_client_id']))->all();
+    }
+    echo json_encode(['vendor' => $vendor->only(['name', 'slug', 'email', 'address', 'contact', 'description', 'logo']),
+        'logoExists' => $vendor->logo ? Storage::disk('public')->exists($vendor->logo) : false,
+        'staff' => $vendor->vendorStaff()->with('user')->get()->map(fn ($staff): array => [
+            'id' => $staff->id, 'userId' => $staff->user_id, 'name' => $staff->user->name,
+            'email' => $staff->user->email, 'position' => $staff->position->value,
+        ])->all(), 'records' => $records], JSON_THROW_ON_ERROR);
     exit;
 }
 if ($mode === 'inspect-owner-management') {
