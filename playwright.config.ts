@@ -1,8 +1,12 @@
 
 import { defineConfig, devices } from '@playwright/test';
+import { e2eEnv, e2eURL } from './tests/e2e/support/environment.mjs';
 
 export default defineConfig({
   testDir: './tests/e2e',
+  testMatch: 'client/**/*.spec.ts',
+  timeout: 45_000,
+  expect: { timeout: 10_000 },
 
   fullyParallel: false,
   retries: 0,
@@ -14,10 +18,18 @@ export default defineConfig({
   ],
 
   use: {
-    baseURL: 'http://127.0.0.1:8000',
+    baseURL: e2eURL,
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
+  },
+
+  webServer: {
+    command: 'node tests/e2e/support/server.mjs',
+    url: `${e2eURL}/client-login`,
+    env: e2eEnv,
+    reuseExistingServer: false,
+    timeout: 120_000,
   },
 
   projects: [
