@@ -1,8 +1,12 @@
 <?php
 
+use App\Notifications\VendorResetPassword;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Vite;
 
 $root = dirname(__DIR__, 3);
 $postgres = getenv('PAWPAW_E2E_DATABASE') === 'pgsql';
@@ -19,10 +23,24 @@ require $root.'/vendor/autoload.php';
 $app = require $root.'/bootstrap/app.php';
 $app->useStoragePath($runtime.'/storage');
 $app->make(Kernel::class)->bootstrap();
+Vite::useHotFile($runtime.'/unused-vite.hot');
 if (! $app->environment('testing') || config('database.default') !== $expectedConnection
     || config('database.connections.'.$expectedConnection.'.database') !== $expectedDatabase
     || config('database.connections.'.$expectedConnection.'.url')) {
     throw new RuntimeException('E2E database configuration does not match the isolated test environment.');
+}
+
+if (getenv('PAWPAW_E2E_OWNER_LOGIN') === '1') {
+    // Capture the URL after the real notification renders through the array mail transport.
+    Event::listen(NotificationSent::class,
+        static function (NotificationSent $event) use ($runtime): void {
+            if ($event->notification instanceof VendorResetPassword && $event->channel === 'mail') {
+                file_put_contents($runtime.'/owner-reset-links.jsonl', json_encode([
+                    'email' => $event->notifiable->email,
+                    'url' => $event->notification->toMail($event->notifiable)->actionUrl,
+                ], JSON_THROW_ON_ERROR).PHP_EOL, FILE_APPEND | LOCK_EX);
+            }
+        });
 }
 
 // This hook exists only in the isolated PostgreSQL browser harness, never in application source.

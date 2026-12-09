@@ -1,11 +1,14 @@
 <?php
 
+use App\Enums\StaffPosition;
 use App\Models\BookingClinic;
 use App\Models\BookingGrooming;
 use App\Models\BookingPetHotel;
+use App\Models\Role;
 use App\Models\User;
 use App\Models\UserClient;
 use App\Models\Vendor;
+use App\Models\VendorStaff;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use Tests\Concerns\CreatesClientBookingData;
@@ -28,6 +31,33 @@ $fixtures = new class
 {
     use CreatesClientBookingData;
 };
+
+if ($mode === 'owner-login') {
+    $suffix = strtolower(Str::random(12));
+    $vendor = $fixtures->createVendor(['name' => 'Owner Login '.$suffix]);
+    $owner = User::factory()->create([
+        'role_id' => Role::firstOrCreate(['name' => 'owner'])->id,
+        'email' => 'owner-'.$suffix.'@example.test', 'password' => 'OldOwnerPass123',
+    ]);
+    VendorStaff::create([
+        'vendor_id' => $vendor->id, 'user_id' => $owner->id, 'position' => StaffPosition::Owner,
+    ]);
+    echo json_encode(['id' => $owner->id, 'email' => $owner->email, 'slug' => $vendor->slug,
+        'password' => 'OldOwnerPass123', 'base' => 'http://'.$vendor->slug.'.localhost:8765'], JSON_THROW_ON_ERROR);
+    exit;
+}
+if ($mode === 'owner-reset-link') {
+    $links = [];
+    $log = dirname($app->storagePath()).'/owner-reset-links.jsonl';
+    foreach (is_file($log) ? file($log, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [] as $line) {
+        $link = json_decode($line, true, 512, JSON_THROW_ON_ERROR);
+        if ($link['email'] === ($argv[2] ?? '')) {
+            $links[] = $link['url'];
+        }
+    }
+    echo json_encode($links, JSON_THROW_ON_ERROR);
+    exit;
+}
 
 if ($mode === 'inspect') {
     $user = User::findOrFail((int) ($argv[2] ?? 0));

@@ -33,4 +33,10 @@ export const postgresE2EEnv = {
   APP_EVENTS_CACHE: path.join(postgresRuntime, 'events.php'),
 };
 
-export const e2eEnv = process.env.PAWPAW_E2E_DATABASE === 'pgsql' ? postgresE2EEnv : sqliteE2EEnv;
+export const e2eEnv = {
+  ...(process.env.PAWPAW_E2E_DATABASE === 'pgsql' ? postgresE2EEnv : sqliteE2EEnv),
+  ...(process.env.PAWPAW_E2E_OWNER_LOGIN === '1' ? {
+    PAWPAW_E2E_OWNER_LOGIN: '1', APP_DOMAIN: 'localhost', APP_URL: 'http://localhost:8765',
+    CACHE_STORE: 'file',
+  } : {}),
+};

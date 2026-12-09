@@ -1,0 +1,23 @@
+import { defineConfig, devices } from '@playwright/test';
+import { e2eEnv } from './tests/e2e/support/environment.mjs';
+
+if (process.env.PAWPAW_E2E_OWNER_LOGIN !== '1' || process.env.PAWPAW_E2E_DATABASE !== 'pgsql') {
+  throw new Error('Set PAWPAW_E2E_OWNER_LOGIN=1 and PAWPAW_E2E_DATABASE=pgsql for the isolated owner login harness.');
+}
+
+export default defineConfig({
+  testDir: './tests/e2e/owner', testMatch: 'login-priority.spec.ts',
+  timeout: 60_000, expect: { timeout: 12_000 }, workers: 1, fullyParallel: false, retries: 0,
+  outputDir: 'test-results/owner-login',
+  reporter: [['list'], ['junit', { outputFile: 'test-results/owner-login-e2e.xml' }]],
+  use: {
+    baseURL: 'http://localhost:8765', screenshot: 'only-on-failure', trace: 'retain-on-failure',
+  },
+  webServer: {
+    command: 'node tests/e2e/support/server.mjs', url: 'http://127.0.0.1:8765/client-login',
+    env: e2eEnv, reuseExistingServer: false, timeout: 120_000,
+  },
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions: {
+    args: ['--host-resolver-rules=MAP *.localhost 127.0.0.1, MAP localhost 127.0.0.1'],
+  } } }],
+});
