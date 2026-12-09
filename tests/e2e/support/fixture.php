@@ -27,7 +27,37 @@ if ($mode === 'inspect') {
     echo json_encode($user->only(['name', 'username', 'email', 'phone_number', 'avatar']), JSON_THROW_ON_ERROR);
     exit;
 }
-if (! in_array($mode, ['search', 'history', 'profile', 'warning-3', 'warning-4', 'blocked-5', 'blocked-6'], true)) {
+if ($mode === 'inspect-registration') {
+    $email = $argv[2] ?? '';
+    echo json_encode([
+        'users' => User::where('email', $email)->count(),
+        'profiles' => \App\Models\UserClient::whereHas('user', fn ($query) => $query->where('email', $email))->count(),
+        'vendors' => \App\Models\Vendor::where('email', $email)->count(),
+    ], JSON_THROW_ON_ERROR);
+    exit;
+}
+if ($mode === 'inspect-bookings') {
+    $user = User::findOrFail((int) ($argv[2] ?? 0));
+    $result = [];
+    foreach (['grooming' => \App\Models\BookingGrooming::class, 'hotel' => \App\Models\BookingPetHotel::class] as $type => $model) {
+        // Read stored local dates; Eloquent JSON serializes midnight to UTC on the previous day.
+        $result[$type] = $model::where('user_client_id', $user->userClient->id)->get()
+            ->map(fn ($booking): array => $booking->getAttributes())->all();
+    }
+    echo json_encode($result, JSON_THROW_ON_ERROR);
+    exit;
+}
+if ($mode === 'registration-identity') {
+    $suffix = strtolower(Str::random(12));
+    echo json_encode([
+        'suffix' => $suffix, 'email' => $suffix.'@example.test',
+        'ownerEmail' => 'owner-'.$suffix.'@example.test',
+        'phone' => '08'.random_int(1000000000, 9999999999),
+        'ownerPhone' => '08'.random_int(1000000000, 9999999999),
+    ], JSON_THROW_ON_ERROR);
+    exit;
+}
+if (! in_array($mode, ['booking', 'search', 'history', 'profile', 'warning-3', 'warning-4', 'blocked-5', 'blocked-6'], true)) {
     throw new InvalidArgumentException('Unknown fixture scenario.');
 }
 
@@ -37,6 +67,25 @@ $user = $fixtures->createClientUser([
     'email' => $suffix.'@example.test', 'password' => 'Passw0rd123',
 ]);
 $result = ['id' => $user->id, 'email' => $user->email, 'password' => 'Passw0rd123'];
+
+if ($mode === 'booking') {
+    $vendor = $fixtures->createVendor(['name' => 'Klinik Reservasi '.$suffix]);
+    $fixtures->openEveryDay($vendor);
+    $grooming = $fixtures->addService($vendor, 'Grooming', [[
+        'name' => 'Grooming Prioritas '.$suffix, 'price' => 85000, 'duration' => 60, 'capacity' => 1,
+    ]]);
+    $hotel = $fixtures->addService($vendor, 'Pet Hotel', [[
+        'name' => 'Hotel Prioritas '.$suffix, 'price' => 100000, 'duration' => 1440, 'capacity' => 1,
+    ]]);
+    $result += [
+        'slug' => $vendor->slug, 'groomingName' => $grooming->vendorServiceItems->first()->name,
+        'hotelName' => $hotel->vendorServiceItems->first()->name,
+        'groomingItemId' => $grooming->vendorServiceItems->first()->id,
+        'hotelItemId' => $hotel->vendorServiceItems->first()->id,
+        'tomorrow' => now()->addDay()->toDateString(), 'day2' => now()->addDays(2)->toDateString(),
+        'day4' => now()->addDays(4)->toDateString(), 'day5' => now()->addDays(5)->toDateString(),
+    ];
+}
 
 if (preg_match('/^(warning|blocked)-(\d+)$/', $mode, $matches)) {
     $user->userClient->update(['count_fake_booking' => (int) $matches[2]]);

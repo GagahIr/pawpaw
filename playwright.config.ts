@@ -4,7 +4,7 @@ import { e2eEnv, e2eURL } from './tests/e2e/support/environment.mjs';
 
 export default defineConfig({
   testDir: './tests/e2e',
-  testMatch: 'client/**/*.spec.ts',
+  testMatch: ['client/**/*.spec.ts', 'owner/**/*.spec.ts'],
   timeout: 45_000,
   expect: { timeout: 10_000 },
 
