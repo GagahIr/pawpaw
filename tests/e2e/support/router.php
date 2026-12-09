@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Http\Request;
+
 $root = dirname(__DIR__, 3);
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/');
 $public = realpath($root.'/public');
@@ -9,7 +11,7 @@ if ($file && str_starts_with($file, $public.DIRECTORY_SEPARATOR) && is_file($fil
 }
 
 if (str_starts_with($path, '/storage/')) {
-    $storage = realpath($root.'/tests/e2e/.runtime/storage/app/public');
+    $storage = realpath($root.'/tests/e2e/.runtime'.(getenv('PAWPAW_E2E_DATABASE') === 'pgsql' ? '/pgsql' : '').'/storage/app/public');
     $image = $storage ? realpath($storage.'/'.substr($path, strlen('/storage/'))) : false;
     if ($image && str_starts_with($image, $storage.DIRECTORY_SEPARATOR) && is_file($image)) {
         header('Content-Type: '.mime_content_type($image));
@@ -23,4 +25,4 @@ if (str_starts_with($path, '/storage/')) {
 }
 
 $app = require __DIR__.'/bootstrap.php';
-$app->handleRequest(Illuminate\Http\Request::capture());
+$app->handleRequest(Request::capture());

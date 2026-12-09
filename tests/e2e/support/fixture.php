@@ -1,6 +1,11 @@
 <?php
 
+use App\Models\BookingClinic;
+use App\Models\BookingGrooming;
+use App\Models\BookingPetHotel;
 use App\Models\User;
+use App\Models\UserClient;
+use App\Models\Vendor;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use Tests\Concerns\CreatesClientBookingData;
@@ -11,7 +16,9 @@ if (PHP_SAPI !== 'cli') {
 $app = require __DIR__.'/bootstrap.php';
 $mode = $argv[1] ?? '';
 if ($mode === 'reset') {
-    touch(config('database.connections.sqlite.database'));
+    if (config('database.default') === 'sqlite') {
+        touch(config('database.connections.sqlite.database'));
+    }
     $status = Artisan::call('migrate:fresh', ['--force' => true, '--no-interaction' => true]);
     fwrite(STDOUT, Artisan::output());
     exit($status);
@@ -31,15 +38,15 @@ if ($mode === 'inspect-registration') {
     $email = $argv[2] ?? '';
     echo json_encode([
         'users' => User::where('email', $email)->count(),
-        'profiles' => \App\Models\UserClient::whereHas('user', fn ($query) => $query->where('email', $email))->count(),
-        'vendors' => \App\Models\Vendor::where('email', $email)->count(),
+        'profiles' => UserClient::whereHas('user', fn ($query) => $query->where('email', $email))->count(),
+        'vendors' => Vendor::where('email', $email)->count(),
     ], JSON_THROW_ON_ERROR);
     exit;
 }
 if ($mode === 'inspect-bookings') {
     $user = User::findOrFail((int) ($argv[2] ?? 0));
     $result = [];
-    foreach (['grooming' => \App\Models\BookingGrooming::class, 'hotel' => \App\Models\BookingPetHotel::class] as $type => $model) {
+    foreach (['grooming' => BookingGrooming::class, 'hotel' => BookingPetHotel::class] as $type => $model) {
         // Read stored local dates; Eloquent JSON serializes midnight to UTC on the previous day.
         $result[$type] = $model::where('user_client_id', $user->userClient->id)->get()
             ->map(fn ($booking): array => $booking->getAttributes())->all();
@@ -57,7 +64,27 @@ if ($mode === 'registration-identity') {
     ], JSON_THROW_ON_ERROR);
     exit;
 }
-if (! in_array($mode, ['booking', 'search', 'history', 'profile', 'warning-3', 'warning-4', 'blocked-5', 'blocked-6'], true)) {
+if ($mode === 'inspect-race') {
+    $token = $argv[3] ?? '';
+    if (config('database.default') !== 'pgsql' || ! preg_match('/^tc-resv-(012|013)-[a-f0-9-]+$/', $token)) {
+        throw new RuntimeException('Race inspection requires the PostgreSQL browser harness and a valid test token.');
+    }
+    $result = ['records' => [], 'requests' => []];
+    foreach (['clinic' => BookingClinic::class, 'grooming' => BookingGrooming::class, 'hotel' => BookingPetHotel::class] as $type => $model) {
+        $result['records'][$type] = $model::where('vendor_service_item_id', (int) ($argv[2] ?? 0))
+            ->get()->map(fn ($booking): array => $booking->getAttributes())->all();
+    }
+    $log = __DIR__.'/../.runtime/pgsql/race-requests.jsonl';
+    foreach (is_file($log) ? file($log, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [] as $line) {
+        $event = json_decode($line, true, 512, JSON_THROW_ON_ERROR);
+        if ($event['id'] === $token.'-a' || $event['id'] === $token.'-b') {
+            $result['requests'][] = $event;
+        }
+    }
+    echo json_encode($result, JSON_THROW_ON_ERROR);
+    exit;
+}
+if (! in_array($mode, ['race', 'booking', 'search', 'history', 'profile', 'warning-3', 'warning-4', 'blocked-5', 'blocked-6'], true)) {
     throw new InvalidArgumentException('Unknown fixture scenario.');
 }
 
@@ -83,8 +110,31 @@ if ($mode === 'booking') {
         'groomingItemId' => $grooming->vendorServiceItems->first()->id,
         'hotelItemId' => $hotel->vendorServiceItems->first()->id,
         'tomorrow' => now()->addDay()->toDateString(), 'day2' => now()->addDays(2)->toDateString(),
-        'day4' => now()->addDays(4)->toDateString(), 'day5' => now()->addDays(5)->toDateString(),
+        'day3' => now()->addDays(3)->toDateString(), 'day4' => now()->addDays(4)->toDateString(),
+        'day5' => now()->addDays(5)->toDateString(), 'day37' => now()->addDays(37)->toDateString(),
     ];
+}
+
+if ($mode === 'race') {
+    if (config('database.default') !== 'pgsql') {
+        throw new RuntimeException('Concurrent browser tests require the PostgreSQL configuration.');
+    }
+    $other = $fixtures->createClientUser(['username' => 'second_'.$suffix, 'email' => 'second-'.$suffix.'@example.test', 'password' => 'Passw0rd123']);
+    $vendor = $fixtures->createVendor(['name' => 'Klinik Konkuren '.$suffix]);
+    $fixtures->openEveryDay($vendor);
+    $result += ['slug' => $vendor->slug, 'userClientId' => $user->userClient->id, 'items' => [],
+        'second' => ['id' => $other->id, 'email' => $other->email, 'password' => 'Passw0rd123', 'userClientId' => $other->userClient->id],
+        'day5' => now()->addDays(5)->toDateString(), 'day10' => now()->addDays(10)->toDateString(),
+        'day11' => now()->addDays(11)->toDateString(), 'day12' => now()->addDays(12)->toDateString(),
+        'day13' => now()->addDays(13)->toDateString(),
+    ];
+    foreach (['Clinic', 'Grooming', 'Pet Hotel'] as $category) {
+        $service = $fixtures->addService($vendor, $category, [[
+            'name' => $category.' Kapasitas Terakhir '.$suffix, 'price' => 100000,
+            'duration' => $category === 'Pet Hotel' ? 1440 : 60, 'capacity' => 1,
+        ]]);
+        $result['items'][$category] = ['id' => $service->vendorServiceItems->first()->id, 'name' => $service->vendorServiceItems->first()->name];
+    }
 }
 
 if (preg_match('/^(warning|blocked)-(\d+)$/', $mode, $matches)) {

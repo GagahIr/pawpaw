@@ -1,22 +1,50 @@
 <?php
 
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Support\Facades\DB;
 
 $root = dirname(__DIR__, 3);
-$runtime = $root.'/tests/e2e/.runtime';
+$postgres = getenv('PAWPAW_E2E_DATABASE') === 'pgsql';
+$runtime = $root.'/tests/e2e/.runtime'.($postgres ? '/pgsql' : '');
 $database = $runtime.'/database.sqlite';
-if (getenv('APP_ENV') !== 'testing' || getenv('DB_CONNECTION') !== 'sqlite'
-    || getenv('DB_DATABASE') !== $database || getenv('DB_URL')) {
-    throw new RuntimeException('E2E requires its dedicated testing SQLite database.');
+$expectedConnection = $postgres ? 'pgsql' : 'sqlite';
+$expectedDatabase = $postgres ? 'pawpaw_e2e_priority_test' : $database;
+if (getenv('APP_ENV') !== 'testing' || getenv('DB_CONNECTION') !== $expectedConnection
+    || getenv('DB_DATABASE') !== $expectedDatabase || getenv('DB_URL')) {
+    throw new RuntimeException('E2E requires its dedicated testing database.');
 }
 
 require $root.'/vendor/autoload.php';
 $app = require $root.'/bootstrap/app.php';
 $app->useStoragePath($runtime.'/storage');
 $app->make(Kernel::class)->bootstrap();
-if (! $app->environment('testing') || config('database.default') !== 'sqlite'
-    || config('database.connections.sqlite.database') !== $database) {
+if (! $app->environment('testing') || config('database.default') !== $expectedConnection
+    || config('database.connections.'.$expectedConnection.'.database') !== $expectedDatabase
+    || config('database.connections.'.$expectedConnection.'.url')) {
     throw new RuntimeException('E2E database configuration does not match the isolated test environment.');
+}
+
+// This hook exists only in the isolated PostgreSQL browser harness, never in application source.
+$raceId = $_SERVER['HTTP_X_PAWPAW_RACE'] ?? '';
+if ($postgres && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+    && preg_match('/^tc-resv-(012|013)-[a-f0-9-]+-[ab]$/', $raceId)) {
+    $pid = DB::selectOne('select pg_backend_pid() as pid')->pid;
+    $record = static function (string $event) use ($runtime, $raceId, $pid): void {
+        file_put_contents($runtime.'/race-requests.jsonl', json_encode([
+            'id' => $raceId, 'pid' => $pid, 'event' => $event, 'time' => microtime(true),
+        ], JSON_THROW_ON_ERROR).PHP_EOL, FILE_APPEND | LOCK_EX);
+    };
+    $record('start');
+    DB::listen(static function (QueryExecuted $query) use ($record): void {
+        if (str_contains(strtolower($query->sql), 'for update') && str_contains($query->sql, 'vendor_service_items')) {
+            $record('locked');
+            usleep(750000);
+        }
+    });
+    $app->terminating(static function () use ($record): void {
+        $record('end');
+    });
 }
 
 return $app;

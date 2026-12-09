@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { expect, type Page } from '@playwright/test';
 import { e2eEnv, projectRoot } from './environment.mjs';
 
+export const livewireUpdateURL = /\/livewire(?:-[^/]+)?\/update(?:\?.*)?$/;
+
 export type Fixture = {
   id: number; email: string; password: string; names: Record<string, string>;
   hidden: string[]; keyword: string; vendor: string; pendingId: number;
@@ -20,7 +22,7 @@ export function inspectUser(id: number) {
   }));
 }
 
-export async function login(page: Page, data: Fixture, blocked = false) {
+export async function login(page: Page, data: Pick<Fixture, 'email' | 'password'>, blocked = false) {
   await page.goto('/client-login');
   await page.locator('#client-login-identifier').fill(data.email);
   await page.locator('#client-login-password').fill(data.password);
@@ -37,4 +39,5 @@ export async function selectBookingDate(page: Page, model: string, label: string
   await calendar.locator('.flatpickr-day:not(.prevMonthDay):not(.nextMonthDay)')
     .filter({ hasText: new RegExp(`^${date.getDate()}$`) }).click();
   await expect(page.locator(`#booking-${model}`)).toHaveValue(isoDate);
+  await expect(page.locator(`[data-booking-date-picker][data-model="${model}"]`)).toHaveAttribute('data-value', isoDate);
 }

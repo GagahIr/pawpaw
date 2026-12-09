@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { livewireUpdateURL } from '../support/client';
 import { fillOwnerStep, fillVendorStep, inspectRegistration, registrationIdentity } from '../support/priority';
 
 for (const field of ['email', 'phone'] as const) {
@@ -33,7 +34,7 @@ test('Owner TC_REG_007 — belum menyetujui pembayaran tidak dapat melanjutkan',
   await expect(agreement).toBeVisible();
   await expect(agreement).not.toBeChecked();
   // Wait for the Livewire response: remaining on the step immediately after click is insufficient.
-  const response = page.waitForResponse(res => res.request().method() === 'POST' && res.url().includes('/livewire/'));
+  const response = page.waitForResponse(res => res.request().method() === 'POST' && livewireUpdateURL.test(res.url()));
   await page.getByRole('button', { name: 'Selanjutnya', exact: true }).click();
   expect((await response).ok()).toBeTruthy();
   await expect(agreement).toBeVisible();

@@ -15,7 +15,7 @@ export type RegistrationIdentity = {
 
 export type BookingFixture = Fixture & {
   slug: string; groomingName: string; hotelName: string; groomingItemId: number; hotelItemId: number;
-  tomorrow: string; day2: string; day4: string; day5: string;
+  tomorrow: string; day2: string; day3: string; day4: string; day5: string; day37: string;
 };
 
 export type BookingRecord = {

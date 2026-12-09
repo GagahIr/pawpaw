@@ -11,7 +11,7 @@ async function openReservation(page: Page, data: BookingFixture, category: 'Groo
 
 async function review(page: Page) {
   await page.getByRole('button', { name: 'Tinjau reservasi', exact: true }).click();
-  const modal = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: 'Periksa reservasi', exact: true }) });
+  const modal = page.getByRole('dialog').filter({ hasText: 'Periksa reservasi' });
   await expect(modal).toBeVisible();
   return modal;
 }
@@ -78,3 +78,29 @@ test('Client TC_RESV_004 — ubah data dua menjadi tiga malam sebelum satu kali 
   expect(records[0].start_date?.slice(0, 10)).toBe(data.day2);
   expect(records[0].end_date?.slice(0, 10)).toBe(data.day5);
 });
+
+for (const invalid of ['before-checkin', 'over-thirty-nights'] as const) {
+  test(`Client TC_RESV_009 — server menolak checkout ${invalid} dari browser`, async ({ page }) => {
+    const data = bookingFixture();
+    await openReservation(page, data, 'Pet Hotel');
+    await selectBookingDate(page, 'bookingDate', 'Tanggal check-in', data.day5);
+    // Flatpickr blocks these dates. Exercise a tampered Livewire request in the real browser session.
+    await page.locator('#booking-endDate').evaluate(async (input, value) => {
+      const root = input.closest('[wire\\:id]');
+      if (!root) throw new Error('Booking component not found');
+      const livewire = (window as unknown as {
+        Livewire: { find(id: string): { $set(property: string, value: string): Promise<void> } };
+      }).Livewire;
+      await livewire.find(root.getAttribute('wire:id')!).$set('endDate', value);
+    }, invalid === 'before-checkin' ? data.day3 : data.day37);
+
+    await page.getByRole('button', { name: 'Tinjau reservasi', exact: true }).click();
+    const error = page.locator('[data-booking-date-picker][data-model="endDate"]').locator('..').locator('[data-flux-error]');
+    await expect(error).toBeVisible();
+    await expect(error).not.toHaveText('');
+    if (invalid === 'over-thirty-nights') await expect(error).toHaveText('Lama menginap maksimal 30 malam.');
+    await expect(page).toHaveURL(new RegExp(`/clinic/booking/${data.slug}$`));
+    await expect(page.getByRole('dialog').filter({ hasText: 'Periksa reservasi' })).toBeHidden();
+    expect(inspectBookings(data.id).hotel).toHaveLength(0);
+  });
+}

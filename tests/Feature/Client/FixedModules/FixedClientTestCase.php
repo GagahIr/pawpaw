@@ -29,8 +29,8 @@ abstract class FixedClientTestCase extends TestCase
         ]);
     }
 
-    protected function component(string $name): Testable
+    protected function component(string $componentClass, mixed $data = []): Testable
     {
-        return Livewire::actingAs($this->client, 'client')->test($name);
+        return Livewire::actingAs($this->client, 'client')->test($componentClass, $data);
     }
 }
