@@ -8,10 +8,12 @@ use App\Models\Role;
 use App\Models\User;
 use App\Models\UserClient;
 use App\Models\Vendor;
+use App\Models\VendorServiceItem;
 use App\Models\VendorStaff;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use Tests\Concerns\CreatesClientBookingData;
+use Tests\Concerns\CreatesOwnerManagementData;
 
 if (PHP_SAPI !== 'cli') {
     throw new RuntimeException('Test fixtures may only run from the CLI.');
@@ -31,6 +33,41 @@ $fixtures = new class
 {
     use CreatesClientBookingData;
 };
+
+if (in_array($mode, ['owner-management', 'owner-management-empty'], true)) {
+    $management = new class
+    {
+        use CreatesOwnerManagementData;
+    };
+    $data = $management->createOwnerManagementFixture($mode !== 'owner-management-empty');
+    $services = [];
+    foreach ($data['services'] as $category => $service) {
+        $services[$category] = ['id' => $service->id, 'categoryId' => $service->category_service_id,
+            'itemId' => $service->vendorServiceItems->first()->id];
+    }
+    echo json_encode(['vendorId' => $data['vendor']->id, 'slug' => $data['vendor']->slug,
+        'base' => 'http://'.$data['vendor']->slug.'.localhost:8765',
+        'owner' => ['email' => $data['owner']->email, 'password' => 'Passw0rd123'],
+        'frontOffice' => ['email' => $data['frontOffice']->email, 'password' => 'Passw0rd123'],
+        'client' => ['email' => $data['client']->email, 'password' => 'Passw0rd123'],
+        'services' => $services, 'monthStart' => now()->startOfMonth()->toDateString(),
+        'monthEnd' => now()->endOfMonth()->toDateString(), 'day4' => now()->startOfMonth()->addDays(3)->toDateString(),
+        'previousStart' => now()->subMonthNoOverflow()->startOfMonth()->toDateString(),
+        'previousEnd' => now()->subMonthNoOverflow()->endOfMonth()->toDateString(),
+        'monday' => now()->next('Monday')->toDateString(), 'sunday' => now()->next('Sunday')->toDateString(),
+    ], JSON_THROW_ON_ERROR);
+    exit;
+}
+if ($mode === 'inspect-owner-management') {
+    $vendor = Vendor::findOrFail((int) ($argv[2] ?? 0));
+    app('vendor.context')->set($vendor);
+    echo json_encode([
+        'hours' => $vendor->vendorOperatingHours()->orderBy('day_of_week')->get()->toArray(),
+        'services' => $vendor->vendorServices()->get()->toArray(),
+        'items' => VendorServiceItem::withTrashed()->get()->toArray(),
+    ], JSON_THROW_ON_ERROR);
+    exit;
+}
 
 if ($mode === 'owner-login') {
     $suffix = strtolower(Str::random(12));

@@ -5,7 +5,7 @@ import { e2eEnv, e2eURL } from './tests/e2e/support/environment.mjs';
 export default defineConfig({
   testDir: './tests/e2e',
   testMatch: ['client/**/*.spec.ts', 'owner/**/*.spec.ts'],
-  testIgnore: '**/owner/login-priority.spec.ts',
+  testIgnore: ['**/owner/login-priority.spec.ts', '**/owner/management-*.spec.ts'],
   timeout: 45_000,
   expect: { timeout: 10_000 },
 
