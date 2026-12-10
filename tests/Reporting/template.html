@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PawPaw — Hasil Pengujian</title>
+  <style>
+    :root {
+      font-family: Segoe UI, system-ui, sans-serif;
+      color: #24372f;
+      background: #f3f7f4;
+    }
+    body {
+      max-width: 1500px;
+      margin: 32px auto;
+      padding: 0 24px;
+    }
+    h1 { margin-bottom: 8px; }
+    h2 { margin-top: 0; }
+    p { line-height: 1.6; }
+    ul { line-height: 1.8; }
+    a { color: #16633e; }
+    summary { cursor: pointer; }
+    details { margin-top: 8px; }
+    code { overflow-wrap: anywhere; }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      max-height: 450px;
+      overflow: auto;
+      background: #f7f8f7;
+      padding: 12px;
+    }
+    .muted { color: #52665c; font-size: 14px; }
+    .panel {
+      background: #ffffff;
+      padding: 24px;
+      border: 1px solid #d4e1d8;
+      border-radius: 14px;
+      margin: 20px 0;
+    }
+    .scroll { overflow: auto; }
+    .warning { border-left: 4px solid #b78828; padding-left: 16px; }
+    .passed { color: #16633e; }
+    .failed, .error { color: #ad2334; }
+    .skipped { color: #81611d; }
+    .badge {
+      display: inline-block;
+      border: 1px solid currentColor;
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-weight: 600;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px;
+      border-bottom: 1px solid #dfebe3;
+    }
+    th {
+      background: #edf4ef;
+      position: sticky;
+      top: 0;
+    }
+    td:first-child, td:last-child { min-width: 160px; }
+    td:nth-child(2) { min-width: 230px; max-width: 420px; overflow-wrap: anywhere; }
+    input, select {
+      padding: 10px;
+      border: 1px solid #bdcec3;
+      border-radius: 8px;
+      margin: 8px 8px 16px 0;
+    }
+    input { min-width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>PawPaw · Hasil Pengujian</h1>
+  <p class="muted">
+    Hasil berasal dari PHPUnit JUnit dan JUnit Dusk / JSON Playwright historis. Status tes tidak menyatakan seluruh cakupan TC lengkap.
+    Durasi tes bukan waktu respons fitur; durasi tes paralel tidak dijumlahkan sebagai wall time.
+  </p>
+  <div id="app"></div>
+
+  <script id="report-data" type="application/json"><!--REPORT_DATA--></script>
+  <script>
+    const reportData = JSON.parse(document.getElementById('report-data').textContent);
+    const app = document.getElementById('app');
+
+    function createElement(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) {
+        node.textContent = String(text);
+      }
+      if (className) {
+        node.className = className;
+      }
+      return node;
+    }
+
+    function appendLink(parent, text, href) {
+      const anchor = createElement('a', text);
+      anchor.href = href;
+      parent.append(anchor, document.createTextNode(' '));
+    }
+
+    function formatTimestamp(isoString) {
+      return isoString
+        ? new Date(isoString).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + ' WIB'
+        : 'belum selesai';
+    }
+
+    function renderSummaryTable(parent, countsByKind) {
+      const table = createElement('table');
+      const headerRow = createElement('tr');
+      for (const heading of ['Jenis tes', 'Lolos', 'Gagal', 'Error', 'Skip', 'Tes otomatis']) {
+        headerRow.append(createElement('th', heading));
+      }
+      table.append(headerRow);
+
+      for (const kind of ['unit', 'integration', 'e2e']) {
+        const counts = countsByKind[kind];
+        const row = createElement('tr');
+        row.append(createElement('td', kind));
+        for (const statusKey of ['passed', 'failed', 'error', 'skipped']) {
+          row.append(createElement('td', counts[statusKey], statusKey));
+        }
+        const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+        row.append(createElement('td', total));
+        table.append(row);
+      }
+      parent.append(table);
+    }
+
+    function renderResultsTable(parent, rows) {
+      const searchInput = createElement('input');
+      searchInput.placeholder = 'Cari aktor, modul, TC, skenario';
+      searchInput.setAttribute('aria-label', 'Cari hasil');
+
+      const statusSelect = createElement('select');
+      statusSelect.setAttribute('aria-label', 'Filter status');
+      for (const optionValue of ['semua', 'passed', 'failed', 'error', 'skipped']) {
+        const option = createElement('option', optionValue);
+        option.value = optionValue;
+        statusSelect.append(option);
+      }
+
+      parent.append(searchInput, statusSelect);
+
+      const scrollContainer = createElement('div', undefined, 'scroll');
+      const table = createElement('table');
+      const thead = createElement('thead');
+      const headerRow = createElement('tr');
+      for (const columnTitle of [
+        'Aktor / Modul / TC',
+        'Skenario otomatis / file',
+        'Jenis',
+        'Status',
+        'Durasi tes',
+        'Asal hasil',
+        'Detail & bukti',
+      ]) {
+        headerRow.append(createElement('th', columnTitle));
+      }
+      thead.append(headerRow);
+      table.append(thead);
+
+      const tbody = createElement('tbody');
+      table.append(tbody);
+      scrollContainer.append(table);
+      parent.append(scrollContainer);
+
+      function redraw() {
+        tbody.replaceChildren();
+        const query = searchInput.value.toLowerCase();
+        const selectedStatus = statusSelect.value;
+
+        for (const row of rows) {
+          if (selectedStatus !== 'semua' && selectedStatus !== row.status) {
+            continue;
+          }
+          if (!JSON.stringify([row.case, row.name]).toLowerCase().includes(query)) {
+            continue;
+          }
+
+          const tr = createElement('tr');
+          tr.append(createElement('td', row.case ? row.case.key : 'BELUM DIPETAKAN'));
+
+          const scenarioCell = createElement('td', row.name);
+          scenarioCell.append(createElement('p', row.file, 'muted'));
+          tr.append(scenarioCell);
+
+          tr.append(createElement('td', `${row.kind} / ${row.framework || 'historis'}`));
+
+          const statusCell = createElement('td');
+          statusCell.append(createElement('span', row.status, `badge ${row.status}`));
+          tr.append(statusCell);
+
+          tr.append(createElement('td', `${row.duration.toFixed(3)} s`));
+
+          const originCell = createElement('td', formatTimestamp(row.phaseStartedAt));
+          originCell.append(
+            createElement('p', row.runId || 'eksekusi ini', 'muted'),
+            createElement(
+              'p',
+              row.source.commit.slice(0, 12) + (row.source.dirty ? ' + perubahan lokal' : ''),
+              'muted',
+            ),
+          );
+          tr.append(originCell);
+
+          const detailCell = createElement('td');
+          if (row.detail) {
+            const details = createElement('details');
+            details.append(createElement('summary', 'Lihat kegagalan'), createElement('pre', row.detail));
+            detailCell.append(details);
+          }
+          for (const attachment of row.attachments) {
+            if (attachment.href) {
+              appendLink(detailCell, attachment.name, attachment.href);
+            } else {
+              detailCell.append(createElement('p', `${attachment.name}: bukti tidak ditemukan`));
+            }
+          }
+          tr.append(detailCell);
+          tbody.append(tr);
+        }
+      }
+
+      searchInput.oninput = redraw;
+      statusSelect.onchange = redraw;
+      redraw();
+    }
+
+    app.append(
+      createElement(
+        'p',
+        `Dibuat: ${formatTimestamp(reportData.generatedAt)}. ${reportData.runs.length} eksekusi sumber.`,
+        'muted',
+      ),
+    );
+
+    if (reportData.latest) {
+      const latestSection = createElement('section', undefined, 'panel');
+      latestSection.id = 'latest';
+      latestSection.append(
+        createElement('h2', 'Hasil terbaru per skenario'),
+        createElement('p', reportData.latest.label, 'warning'),
+        createElement(
+          'p',
+          `${reportData.latest.distinctTc} identitas TC terpetakan; ${reportData.latest.rows.length} tes otomatis unik. Ini bukan jumlah TC yang seluruh cakupannya lengkap.`,
+          'muted',
+        ),
+      );
+      renderSummaryTable(latestSection, reportData.latest.countsByKind);
+
+      const missingDetails = createElement('details');
+      missingDetails.append(
+        createElement(
+          'summary',
+          `${reportData.latest.missingCoverage.length} pasangan TC × jenis tes belum memiliki hasil menurut inventaris (jenis N/A tidak dihitung)`,
+        ),
+      );
+      for (const item of reportData.latest.missingCoverage) {
+        missingDetails.append(createElement('p', `${item.case} / ${item.kind}`));
+      }
+      latestSection.append(missingDetails);
+
+      renderResultsTable(latestSection, reportData.latest.rows);
+      app.append(latestSection);
+    }
+
+    for (const run of reportData.runs) {
+      const meta = run.metadata;
+      const runSection = createElement('section', undefined, 'panel');
+      runSection.append(createElement('h2', meta.id));
+      runSection.append(
+        createElement(
+          'p',
+          `${formatTimestamp(meta.startedAt)} → ${formatTimestamp(meta.finishedAt)} · Branch ${meta.source.branch} · Commit ${meta.source.commit} · ${meta.source.dirty ? 'ADA perubahan lokal belum di-commit' : 'working tree bersih'}`,
+          'muted',
+        ),
+        createElement(
+          'p',
+          `Fingerprint perubahan lokal: ${meta.source.workingTreeSha256}. Exit code tes: ${meta.testExitCode}. TC terpetakan: ${run.distinctTc}; observasi tes: ${run.rows.length}.`,
+          'muted',
+        ),
+      );
+      renderSummaryTable(runSection, run.countsByKind);
+
+      if (run.warnings.length) {
+        const warningDetails = createElement('details');
+        warningDetails.append(
+          createElement('summary', `${run.warnings.length} peringatan hasil/runner`),
+          createElement('pre', run.warnings.join('\n')),
+        );
+        runSection.append(warningDetails);
+      }
+
+      const phaseDetails = createElement('details');
+      phaseDetails.append(createElement('summary', 'Asal, waktu, wall time dan source tiap fase'));
+      for (const phase of meta.phases.filter((item) => item.kind !== 'report')) {
+        phaseDetails.append(
+          createElement(
+            'pre',
+            JSON.stringify(
+              {
+                jenis: phase.kind,
+                mulai: phase.startedAt,
+                selesai: phase.finishedAt,
+                wallSeconds: phase.wallSeconds,
+                exitCode: phase.exitCode,
+                source: phase.source,
+              },
+              null,
+              2,
+            ),
+          ),
+        );
+      }
+      runSection.append(phaseDetails);
+
+      const rawLinks = createElement('p');
+      for (const rawFile of run.raw) {
+        appendLink(rawLinks, `${rawFile.kind} / hasil mentah`, rawFile.href);
+      }
+      runSection.append(rawLinks);
+
+      const notesDetails = createElement('details');
+      notesDetails.append(createElement('summary', 'Cakupan, expected result spreadsheet dan dependensi eksternal'));
+      appendLink(notesDetails, 'Spreadsheet final', meta.inventory.spreadsheet);
+      const noteList = createElement('ul');
+      for (const note of meta.inventory.notes) {
+        noteList.append(createElement('li', note));
+      }
+      notesDetails.append(noteList);
+      for (const testCase of meta.inventory.cases) {
+        const caseDetails = createElement('details');
+        caseDetails.append(
+          createElement('summary', `${testCase.key} / ${testCase.sheet}:${testCase.row}`),
+          createElement('p', testCase.scenario),
+          createElement('p', `Expected: ${testCase.expected}`),
+          createElement('p', testCase.note),
+          createElement('pre', JSON.stringify(testCase.layers, null, 2)),
+        );
+        notesDetails.append(caseDetails);
+      }
+      runSection.append(notesDetails);
+
+      if (run.missing.length) {
+        const runMissingDetails = createElement('details', undefined, 'warning');
+        runMissingDetails.append(
+          createElement(
+            'summary',
+            `${run.missing.length} pasangan TC × jenis tes tanpa hasil pada eksekusi ini (bukan jumlah skenario)`,
+          ),
+        );
+        for (const item of run.missing) {
+          runMissingDetails.append(createElement('p', `${item.case.key} / ${item.kind}`));
+        }
+        runSection.append(runMissingDetails);
+      }
+
+      renderResultsTable(runSection, run.rows);
+      app.append(runSection);
+    }
+
+    const commandSection = createElement('section', undefined, 'panel');
+    commandSection.append(
+      createElement('h2', 'Perintah'),
+      createElement('pre', `node tests/Reporting/run.mjs --batch ${reportData.runs[0].metadata.batch}`),
+      createElement('p', 'Buat ulang dari hasil mentah tanpa menjalankan tes:'),
+      createElement('pre', `node tests/Reporting/run.mjs --report "test-results/runs/${reportData.runs[0].metadata.id}"`),
+      createElement('p', 'Gabungkan seluruh hasil batch tanpa menjalankan tes:'),
+      createElement('pre', `node tests/Reporting/run.mjs --report-all --batch ${reportData.runs[0].metadata.batch}`),
+      createElement(
+        'p',
+        'Untuk memilih beberapa hasil, ulangi opsi --report untuk setiap folder dan tentukan --output. Setiap asal hasil tetap ditampilkan. Perintah menjalankan tes mempertahankan exit code tes gagal; render HTML saja tidak menyatakan tes lolos.',
+        'muted',
+      ),
+    );
+    app.append(commandSection);
+  </script>
+</body>
+</html>
