@@ -47,6 +47,17 @@ class OwnerLoginTest extends TestCase
         return [$vendor, $owner];
     }
 
+    public function test_owner_login_tc_log_001_domain_lookup_redirects_to_vendor_subdomain_login(): void
+    {
+        [$vendor] = $this->owner();
+
+        Livewire::test('vendor.auth.domain')
+            ->set('vendor_name', $vendor->name)
+            ->call('submit')
+            ->assertHasNoErrors()
+            ->assertRedirect(route('vendor.login', ['subdomain' => $vendor->slug]));
+    }
+
     public function test_owner_login_tc_log_003_reset_link_changes_hash_and_allows_new_password_login(): void
     {
         [$vendor, $owner] = $this->owner();
@@ -141,5 +152,55 @@ class OwnerLoginTest extends TestCase
         $this->travel(2)->seconds();
         $form->call('login')->assertHasNoErrors()->assertRedirect(route('vendor.admin.dashboard'));
         $this->assertAuthenticatedAs($owner, 'vendor');
+    }
+
+    public function test_owner_login_tc_log_009_enforces_guest_redirect_cross_role_guard_and_inactive_vendor(): void
+    {
+        [$vendor, $owner] = $this->owner();
+        $base = 'http://'.$vendor->slug.'.'.config('app.domain');
+        $mainDomain = 'http://'.config('app.domain');
+
+        // 1. Guest accessing /{subdomain}/admin redirected to /{subdomain}/login
+        $this->get($base.'/admin')->assertRedirect($base.'/login');
+
+        // 2. Owner accessing /super-admin/dashboard is rejected (redirect on vendor guard, 403 on web guard)
+        $this->actingAs($owner, 'vendor')
+            ->get($mainDomain.'/super-admin/dashboard')
+            ->assertRedirect(route('super_admin.login'));
+        $this->actingAs($owner, 'web')
+            ->get($mainDomain.'/super-admin/dashboard')
+            ->assertForbidden();
+
+        // 3. Pending vendor redirected to /payment/subscription
+        $pendingVendor = $this->createVendor(['status_verification' => 'pending', 'status_subscription' => 'inactive']);
+        $pendingOwner = User::factory()->create([
+            'role_id' => Role::firstOrCreate(['name' => 'owner'])->id,
+            'password' => 'OwnerPass123',
+        ]);
+        VendorStaff::create([
+            'user_id' => $pendingOwner->id,
+            'vendor_id' => $pendingVendor->id,
+            'position' => StaffPosition::Owner,
+        ]);
+        $pendingBase = 'http://'.$pendingVendor->slug.'.'.config('app.domain');
+        $this->actingAs($pendingOwner, 'vendor')
+            ->get($pendingBase.'/admin')
+            ->assertRedirect($pendingBase.'/payment/subscription');
+
+        // 4. Approved but inactive subscription vendor redirected to /payment/subscription
+        $inactiveVendor = $this->createVendor(['status_verification' => 'approved', 'status_subscription' => 'inactive']);
+        $inactiveOwner = User::factory()->create([
+            'role_id' => Role::firstOrCreate(['name' => 'owner'])->id,
+            'password' => 'OwnerPass123',
+        ]);
+        VendorStaff::create([
+            'user_id' => $inactiveOwner->id,
+            'vendor_id' => $inactiveVendor->id,
+            'position' => StaffPosition::Owner,
+        ]);
+        $inactiveBase = 'http://'.$inactiveVendor->slug.'.'.config('app.domain');
+        $this->actingAs($inactiveOwner, 'vendor')
+            ->get($inactiveBase.'/admin')
+            ->assertRedirect($inactiveBase.'/payment/subscription');
     }
 }

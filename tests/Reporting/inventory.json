@@ -1,6 +1,6 @@
 {
   "spreadsheet": "https://docs.google.com/spreadsheets/d/1RyzOjtuJfcQ0u6AIVS_Kiy4MBJ6ZEMR5dTGvDpikSG8/edit",
-  "spreadsheetReadAt": "2026-12-10T02:33:06.048Z",
+  "spreadsheetReadAt": "2026-12-10T11:14:02.644Z",
   "execution": {
     "phpunitConfig": "tests/Config/PHPUnit/all.xml",
     "duskConfig": "tests/Config/PHPUnit/browser.xml",
@@ -22,9 +22,9 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_001",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 9,
-      "scenario": "Verifikasi registrasi dengan data valid ",
+      "scenario": "Verifikasi registrasi dengan data valid",
       "expected": "Pendaftaran berhasil: muncul notifikasi sukses (Pendaftaran akun pelanggan berhasil. Selamat datang di PawPaw!), akun pelanggan terbentuk dengan role client, password tersimpan dalam hash bcrypt ($2y$), dan pengguna diarahkan ke /client-dashboard.",
       "layers": {
         "unit": "not_applicable",
@@ -38,6 +38,12 @@
             "all": [
               "Tests\\Feature\\Client\\",
               "tc_reg_001"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientToastTest",
+              "registration success"
             ]
           }
         ],
@@ -61,9 +67,9 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_002",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 10,
-      "scenario": "Verifikasi registrasi menggunakan Google SSO ",
+      "scenario": "Verifikasi registrasi menggunakan Google SSO",
       "expected": "Sistem mengarahkan ke Google OAuth, lalu callback berhasil membuat akun Client baru, muncul notifikasi sukses registrasi, dan pengguna diarahkan ke /client-dashboard.",
       "layers": {
         "unit": "not_applicable",
@@ -100,17 +106,24 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_003",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 11,
-      "scenario": "Verifikasi registrasi dengan form kosong ",
+      "scenario": "Verifikasi registrasi dengan form kosong",
       "expected": "Pendaftaran gagal: muncul pesan validasi wajib diisi pada field terkait (Nama lengkap wajib diisi., dll.) serta toast error; akun tidak dibuat.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_003"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -139,9 +152,9 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_004",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 12,
-      "scenario": "Verifikasi batas panjang minimal Nama Lengkap ",
+      "scenario": "Verifikasi batas panjang minimal Nama Lengkap",
       "expected": "Pendaftaran gagal: sistem menolak input dan menampilkan pesan validasi Nama lengkap minimal 4 karakter..",
       "layers": {
         "unit": "partial",
@@ -185,17 +198,24 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_005",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 13,
-      "scenario": "Verifikasi format Username tidak valid ",
+      "scenario": "Verifikasi format Username tidak valid",
       "expected": "Pendaftaran gagal: muncul pesan validasi Username hanya boleh berisi huruf, angka, tanda hubung (-), dan garis bawah (_)..",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_005"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -224,9 +244,9 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_006",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 14,
-      "scenario": "Verifikasi keunikan Username ",
+      "scenario": "Verifikasi keunikan Username",
       "expected": "Pendaftaran gagal: muncul pesan validasi Username sudah digunakan..",
       "layers": {
         "unit": "not_applicable",
@@ -263,17 +283,24 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_007",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 15,
-      "scenario": "Verifikasi format Nomor WhatsApp/Telepon tidak valid ",
+      "scenario": "Verifikasi format Nomor WhatsApp/Telepon tidak valid",
       "expected": "Pendaftaran gagal: muncul pesan validasi nomor telepon (Nomor telepon harus berisi minimal 10 angka... atau minimal 10 karakter).",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_007"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -302,9 +329,9 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_008",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 16,
-      "scenario": "Verifikasi keunikan Nomor WhatsApp/Telepon ",
+      "scenario": "Verifikasi keunikan Nomor WhatsApp/Telepon",
       "expected": "Pendaftaran gagal: muncul pesan validasi Nomor telepon sudah digunakan..",
       "layers": {
         "unit": "not_applicable",
@@ -341,17 +368,24 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_009",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 17,
-      "scenario": "Verifikasi format Email tidak valid ",
+      "scenario": "Verifikasi format Email tidak valid",
       "expected": "Pendaftaran gagal: muncul pesan validasi Format email tidak valid..",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_009"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -380,9 +414,9 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_010",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 18,
-      "scenario": "Verifikasi keunikan Email ",
+      "scenario": "Verifikasi keunikan Email",
       "expected": "Pendaftaran gagal: muncul pesan validasi Email sudah digunakan..",
       "layers": {
         "unit": "not_applicable",
@@ -419,17 +453,24 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_011",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 19,
-      "scenario": "Verifikasi panjang minimal Password ",
+      "scenario": "Verifikasi panjang minimal Password",
       "expected": "Pendaftaran gagal: muncul pesan validasi Password minimal 8 karakter..",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_011"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -458,17 +499,24 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_012",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 20,
-      "scenario": "Verifikasi kesesuaian Konfirmasi Password ",
+      "scenario": "Verifikasi kesesuaian Konfirmasi Password",
       "expected": "Pendaftaran gagal: muncul pesan validasi Konfirmasi password harus sama dengan password..",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_012"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -497,17 +545,24 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_013",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 21,
-      "scenario": "Verifikasi persetujuan Syarat & Ketentuan pada registrasi manual ",
+      "scenario": "Verifikasi persetujuan Syarat & Ketentuan pada registrasi manual",
       "expected": "Pendaftaran gagal: muncul pesan validasi Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi..",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_013"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -536,438 +591,458 @@
       "actor": "Client",
       "module": "Registrasi",
       "tc": "TC_REG_014",
-      "sheet": "CL_MOD_01_Registrasi",
+      "sheet": "[FIX] CL_MOD_01_Registrasi",
       "row": 22,
-      "scenario": "Verifikasi persetujuan Syarat & Ketentuan pada registrasi Google SSO ",
+      "scenario": "Verifikasi persetujuan Syarat & Ketentuan pada registrasi Google SSO",
       "expected": "Sistem tidak mengarahkan ke Google OAuth; muncul toast/pesan error Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [
-          {
-            "all": [
-              "Tests\\Feature\\Client\\",
-              "tc_reg_014"
-            ]
-          }
-        ],
-        "e2e": [
-          {
-            "all": [
-              "Tests\\Browser\\Client\\",
-              "tc_reg_014"
-            ]
-          }
-        ]
-      },
-      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Biarkan checkbox Syarat & Ketentuan tidak dicentang\n2. Klik tombol 'Daftar dengan Google'",
-      "testData": "terms = false",
-      "postconditions": "Tidak terjadi redirect OAuth dan akun tidak dibuat."
-    },
-    {
-      "key": "Client · Registrasi · TC_REG_015",
-      "actor": "Client",
-      "module": "Registrasi",
-      "tc": "TC_REG_015",
-      "sheet": "CL_MOD_01_Registrasi",
-      "row": 23,
-      "scenario": "Verifikasi penyembunyian klinik non-aktif/belum terverifikasi",
-      "expected": "Klinik tidak muncul dalam daftar hasil pencarian; sistem menampilkan Klinik belum ditemukan.",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [
-          {
-            "all": [
-              "Tests\\Feature\\Client\\",
-              "tc_reg_015"
-            ]
-          }
-        ],
-        "e2e": [
-          {
-            "all": [
-              "Tests\\Browser\\Client\\",
-              "tc_reg_015"
-            ]
-          }
-        ]
-      },
-      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Client sudah login dan berada di halaman klinik",
-      "steps": "1. Buka halaman /clinic\n2. Cari nama 'Klinik Pending Test' pada kolom pencarian",
-      "testData": "Kata kunci: Klinik Pending Test",
-      "postconditions": "Klinik belum terverifikasi atau belum berlangganan aktif tidak dapat dipesan Client."
-    },
-    {
-      "key": "Client · Login · TC_REG_001",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_001",
-      "sheet": "CL_MOD_02_Login",
-      "row": 9,
-      "scenario": "Verifikasi registrasi dengan data valid ",
-      "expected": "Pendaftaran berhasil: muncul notifikasi sukses (Pendaftaran akun pelanggan berhasil. Selamat datang di PawPaw!), akun pelanggan terbentuk dengan role client, password tersimpan dalam hash bcrypt ($2y$), dan pengguna diarahkan ke /client-dashboard.",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman 'Daftar Akun Pelanggan' (/client-register) dapat diakses. Data username, email & No. WhatsApp yang digunakan belum pernah terdaftar.",
-      "steps": "1. Isi Nama Lengkap\n2. Isi Username\n3. Isi No. WhatsApp/Telepon\n4. Isi Email\n5. Isi Password\n6. Isi Konfirmasi Password\n7. Centang checkbox 'Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi'\n8. Klik tombol 'Daftar Sekarang'",
-      "testData": "1. Nama Lengkap: Amanda Dealova\n2. Username: amandadealova\n3. No. WhatsApp/Telepon: 081234567890\n4. Email: amanda@example.com\n5. Password: Passw0rd123\n6. Konfirmasi Password: Passw0rd123",
-      "postconditions": "Akun baru Client tersimpan di tabel users dan user_clients, serta sesi login aktif."
-    },
-    {
-      "key": "Client · Login · TC_REG_002",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_002",
-      "sheet": "CL_MOD_02_Login",
-      "row": 10,
-      "scenario": "Verifikasi registrasi menggunakan Google SSO ",
-      "expected": "Sistem mengarahkan ke Google OAuth, lalu callback berhasil membuat akun Client baru, muncul notifikasi sukses registrasi, dan pengguna diarahkan ke /client-dashboard.",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses, konfigurasi Google OAuth aktif, dan email Google belum terdaftar di PawPaw.",
-      "steps": "1. Centang checkbox 'Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi'\n2. Klik tombol 'Daftar dengan Google'\n3. Pilih akun Google valid dan berikan izin akses",
-      "testData": "Akun Google: amanda.sso@gmail.com",
-      "postconditions": "Akun baru Client berbasis Google SSO tersimpan di database."
-    },
-    {
-      "key": "Client · Login · TC_REG_003",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_003",
-      "sheet": "CL_MOD_02_Login",
-      "row": 11,
-      "scenario": "Verifikasi registrasi dengan form kosong ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi wajib diisi pada field terkait (Nama lengkap wajib diisi., dll.) serta toast error; akun tidak dibuat.",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Biarkan seluruh field input kosong\n2. Jangan centang checkbox Syarat & Ketentuan\n3. Klik tombol 'Daftar Sekarang'",
-      "testData": "Semua field: (kosong)",
-      "postconditions": "Tidak ada akun baru tersimpan di database."
-    },
-    {
-      "key": "Client · Login · TC_REG_004",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_004",
-      "sheet": "CL_MOD_02_Login",
-      "row": 12,
-      "scenario": "Verifikasi batas panjang minimal Nama Lengkap ",
-      "expected": "Pendaftaran gagal: sistem menolak input dan menampilkan pesan validasi Nama lengkap minimal 4 karakter..",
       "layers": {
         "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Registration\\",
+              "tc_reg_014"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\",
+              "tc_reg_014"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientToastTest",
+              "google registration error"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\",
+              "tc_reg_014"
+            ]
+          }
+        ]
       },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Isi Nama Lengkap dengan < 4 karakter\n2. Isi field lainnya dengan data valid & unik\n3. Centang checkbox Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "Nama Lengkap: Ana\nUsername: ana_user1\nNo. HP: 081234567891\nEmail: ana@example.com\nPassword: Passw0rd123\nKonfirmasi: Passw0rd123",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_005",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_005",
-      "sheet": "CL_MOD_02_Login",
-      "row": 13,
-      "scenario": "Verifikasi format Username tidak valid ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Username hanya boleh berisi huruf, angka, tanda hubung (-), dan garis bawah (_)..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Isi Username dengan karakter tidak valid (mis. spasi atau @)\n2. Isi field lainnya dengan data valid\n3. Centang Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "Nama Lengkap: Amanda Dealova\nUsername: amanda @01\nNo. HP: 081234567892\nEmail: amanda2@example.com\nPassword: Passw0rd123\nKonfirmasi: Passw0rd123",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_006",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_006",
-      "sheet": "CL_MOD_02_Login",
-      "row": 14,
-      "scenario": "Verifikasi keunikan Username ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Username sudah digunakan..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Akun dengan username amandadealova sudah ada di database.",
-      "steps": "1. Isi Username dengan username yang sudah terdaftar\n2. Isi Nama, No. HP, Email (unik), Password, Konfirmasi Password valid\n3. Centang Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "Username: amandadealova\nEmail: baru1@example.com\nNo. HP: 081234567893",
-      "postconditions": "Data akun lama tidak berubah, akun baru tidak dibuat."
-    },
-    {
-      "key": "Client · Login · TC_REG_007",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_007",
-      "sheet": "CL_MOD_02_Login",
-      "row": 15,
-      "scenario": "Verifikasi format Nomor WhatsApp/Telepon tidak valid ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi nomor telepon (Nomor telepon harus berisi minimal 10 angka... atau minimal 10 karakter).",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Isi No. WhatsApp/Telepon dengan format salah (< 10 angka atau ada huruf)\n2. Isi field lainnya dengan data valid\n3. Centang Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "No. WhatsApp/Telepon: 08123abc\nUsername: uservalid01\nEmail: valid01@example.com",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_008",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_008",
-      "sheet": "CL_MOD_02_Login",
-      "row": 16,
-      "scenario": "Verifikasi keunikan Nomor WhatsApp/Telepon ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Nomor telepon sudah digunakan..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Nomor 081234567890 sudah terdaftar di tabel users atau vendors.",
-      "steps": "1. Isi No. WhatsApp/Telepon dengan nomor yang sudah terdaftar\n2. Isi Nama, Username & Email unik, serta Password valid\n3. Centang Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "No. WhatsApp/Telepon: 081234567890\nUsername: uservalid02\nEmail: valid02@example.com",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_009",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_009",
-      "sheet": "CL_MOD_02_Login",
-      "row": 17,
-      "scenario": "Verifikasi format Email tidak valid ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Format email tidak valid..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Isi Email dengan format tidak valid\n2. Isi field lainnya dengan data valid & unik\n3. Centang Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "Email: amanda.example.com\nUsername: uservalid03\nNo. HP: 081234567894",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_010",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_010",
-      "sheet": "CL_MOD_02_Login",
-      "row": 18,
-      "scenario": "Verifikasi keunikan Email ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Email sudah digunakan..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Email amanda@example.com sudah terdaftar di database.",
-      "steps": "1. Isi Email dengan email yang sudah terdaftar\n2. Isi Nama, Username & No. HP unik, serta Password valid\n3. Centang Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "Email: amanda@example.com\nUsername: uservalid04\nNo. HP: 081234567895",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_011",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_011",
-      "sheet": "CL_MOD_02_Login",
-      "row": 19,
-      "scenario": "Verifikasi panjang minimal Password ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Password minimal 8 karakter..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Isi Password dan Konfirmasi Password dengan < 8 karakter\n2. Isi field lainnya dengan data valid & unik\n3. Centang Syarat & Ketentuan\n4. Klik 'Daftar Sekarang'",
-      "testData": "Password: Pass12\nKonfirmasi Password: Pass12\nUsername: uservalid05\nEmail: valid05@example.com",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_012",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_012",
-      "sheet": "CL_MOD_02_Login",
-      "row": 20,
-      "scenario": "Verifikasi kesesuaian Konfirmasi Password ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Konfirmasi password harus sama dengan password..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Isi Password dengan nilai valid\n2. Isi Konfirmasi Password dengan nilai berbeda\n3. Isi field lainnya dengan data valid & unik\n4. Centang Syarat & Ketentuan\n5. Klik 'Daftar Sekarang'",
-      "testData": "Password: Passw0rd123\nKonfirmasi Password: Passw0rd999\nUsername: uservalid06\nEmail: valid06@example.com",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_013",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_013",
-      "sheet": "CL_MOD_02_Login",
-      "row": 21,
-      "scenario": "Verifikasi persetujuan Syarat & Ketentuan pada registrasi manual ",
-      "expected": "Pendaftaran gagal: muncul pesan validasi Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Halaman /client-register dapat diakses.",
-      "steps": "1. Isi seluruh field (Nama, Username, No. HP, Email, Password, Konfirmasi Password) dengan data valid & unik\n2. Biarkan checkbox Syarat & Ketentuan tidak dicentang\n3. Klik 'Daftar Sekarang'",
-      "testData": "Semua field valid, terms = false",
-      "postconditions": "Tidak ada akun baru tersimpan."
-    },
-    {
-      "key": "Client · Login · TC_REG_014",
-      "actor": "Client",
-      "module": "Login",
-      "tc": "TC_REG_014",
-      "sheet": "CL_MOD_02_Login",
-      "row": 22,
-      "scenario": "Verifikasi persetujuan Syarat & Ketentuan pada registrasi Google SSO ",
-      "expected": "Sistem tidak mengarahkan ke Google OAuth; muncul toast/pesan error Anda harus menyetujui Syarat & Ketentuan serta Kebijakan Privasi..",
-      "layers": {
-        "unit": "not_applicable",
-        "integration": "planned",
-        "e2e": "planned"
-      },
-      "match": {
-        "unit": [],
-        "integration": [],
-        "e2e": []
-      },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Halaman /client-register dapat diakses.",
       "steps": "1. Biarkan checkbox Syarat & Ketentuan tidak dicentang\n2. Klik tombol 'Daftar dengan Google'",
       "testData": "terms = false",
       "postconditions": "Tidak terjadi redirect OAuth dan akun tidak dibuat."
     },
     {
-      "key": "Client · Login · TC_REG_015",
+      "key": "Client · Login · TC_LOG_001",
       "actor": "Client",
       "module": "Login",
-      "tc": "TC_REG_015",
-      "sheet": "CL_MOD_02_Login",
-      "row": 23,
-      "scenario": "Verifikasi penyembunyian klinik non-aktif/belum terverifikasi",
-      "expected": "Klinik tidak muncul dalam daftar hasil pencarian; sistem menampilkan Klinik belum ditemukan.",
+      "tc": "TC_LOG_001",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 9,
+      "scenario": "Verifikasi login Client dengan Email dan Password valid",
+      "expected": "Autentikasi guard 'client' berhasil, session ID di-regenerate, muncul notifikasi sukses 'Login akun pelanggan berhasil. Selamat datang kembali di PawPaw!', dan Client diarahkan ke '/client-dashboard'.",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_001"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_001"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_client_can_login_without_creating_another_account",
+              "email"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientToastTest",
+              "login success"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_001"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "test_client_can_view_login_page"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Halaman 'Masuk Akun Pelanggan' (/client-login) dapat diakses; akun Client aktif sudah terdaftar dengan role client.",
+      "steps": "1. Buka halaman '/client-login'\n2. Isi field 'Email atau Nomor Telepon' dengan email terdaftar (termasuk variasi huruf besar/spasi tepi)\n3. Isi field 'Kata Sandi (Password)' dengan password valid\n4. Klik tombol 'Masuk Sekarang'",
+      "testData": "URL: /client-login\nEmail atau Nomor Telepon: amanda@example.com\nPassword: Passw0rd123\nIngat Saya: false",
+      "postconditions": "Sesi login guard client aktif dan tidak terbentuk akun duplikat di database."
+    },
+    {
+      "key": "Client · Login · TC_LOG_002",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_002",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 10,
+      "scenario": "Verifikasi login Client dengan Nomor Telepon valid dan fitur 'Ingat Saya'",
+      "expected": "Login berhasil ke '/client-dashboard'; nomor telepon dinormalisasi, cookie remember & 'pawpaw_client_identifier' (HttpOnly) tersimpan sehingga field identifier otomatis terisi (password tetap kosong) saat '/client-login' dibuka ulang. Saat login tanpa 'Ingat Saya', cookie identifier dihapus.",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_002"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_002"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_client_can_login_without_creating_another_account",
+              "phone"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_remember_me_issues_cookie_and_restores_login_without_session"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_remember_cookie_cannot_restore_deleted_or_non_client_account"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_remembered_identifier_is_restored_after_logout_without_storing_password"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_remembered_phone_is_normalized_and_login_without_remember_removes_saved_identifier"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_002"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Akun Client aktif terdaftar dengan nomor telepon '081234567890'.",
+      "steps": "1. Buka '/client-login'\n2. Isi 'Email atau Nomor Telepon' dengan nomor telepon terdaftar (mis. '081234567890' atau '(0812) 3456-7890') dan Password valid\n3. Centang checkbox 'Ingat Saya' lalu klik 'Masuk Sekarang'\n4. Logout lalu buka ulang '/client-login'\n5. Login ulang tanpa mencentang 'Ingat Saya' lalu cek cookie",
+      "testData": "URL: /client-login\nIdentifier: (0812) 3456-7890\nPassword: Passw0rd123\nIngat Saya: true -> false\nCookie: pawpaw_client_identifier",
+      "postconditions": "Sesi Remember Me dan pengisian otomatis identifier berfungsi aman tanpa menyimpan password."
+    },
+    {
+      "key": "Client · Login · TC_LOG_003",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_003",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 11,
+      "scenario": "Verifikasi login Client menggunakan Google SSO",
+      "expected": "Sistem mengarahkan ke Google OAuth; setelah callback valid, akun Client terhubung/terbuat otomatis, sesi guard 'client' aktif, muncul toast sukses, dan pengguna diarahkan ke '/client-dashboard'.",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_003"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_003"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_003"
+            ]
+          }
+        ]
+      },
+      "note": "Integrasi menguji alur penuh Google OAuth dengan Http::fake() tanpa menghubungi server Google nyata. E2E browser memverifikasi tombol & redirect/guard Google OAuth lokal tanpa kredensial Google sungguhan. Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Halaman '/client-login' dapat diakses dan konfigurasi Google OAuth aktif.",
+      "steps": "1. Pada '/client-login', klik tombol 'Masuk dengan Google'\n2. Pilih akun Google valid yang sudah terdaftar sebagai Client (atau akun Google Gmail/Workspace baru) dan berikan izin akses\n3. Tunggu callback '/auth/google/callback'",
+      "testData": "URL: /auth/google -> /auth/google/callback\nAkun Google: amanda.sso@gmail.com (email_verified = true)",
+      "postconditions": "Sesi login Client berbasis Google SSO aktif dan kolom google_id tersimpan di user_clients."
+    },
+    {
+      "key": "Client · Login · TC_LOG_004",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_004",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 12,
+      "scenario": "Verifikasi fitur Lupa Password dan Reset Password Client",
+      "expected": "Muncul toast sukses pengiriman tautan reset; setelah submit password baru, pengguna diarahkan ke '/client-login' dengan pesan 'Password berhasil diperbarui. Silakan masuk dengan password baru.' dan berhasil login dengan password baru.",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_004"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_004"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientToastTest",
+              "password reset success"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_004"
+            ]
+          }
+        ]
+      },
+      "note": "Email reset memakai mail transport array dengan notifikasi ClientResetPassword asli; tidak mengirim ke inbox eksternal. Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Akun Client dengan email 'amanda@example.com' terdaftar; layanan email/log tersedia.",
+      "steps": "1. Pada '/client-login', klik tombol 'Lupa Password?' ('/client-forgot-password')\n2. Isi Email Client lalu klik 'Kirim Tautan Reset Password'\n3. Buka tautan reset dari email ('/client-reset-password/{token}')\n4. Isi 'Password Baru' dan 'Konfirmasi Password' (>= 8 karakter dan sama) lalu klik 'Simpan Password Baru'\n5. Login kembali di '/client-login' menggunakan password baru",
+      "testData": "URL: /client-forgot-password -> /client-reset-password/{token}\nEmail: amanda@example.com\nPassword Baru: PassBaru2026\nKonfirmasi: PassBaru2026",
+      "postconditions": "Hash password Client diperbarui di tabel users."
+    },
+    {
+      "key": "Client · Login · TC_LOG_005",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_005",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 13,
+      "scenario": "Verifikasi fitur Logout Client",
+      "expected": "Sesi guard 'client' di-invalidate, token CSRF di-regenerate, pengguna diarahkan ke '/' (landing page), dan akses ulang ke '/client-dashboard' dialihkan ke '/client-login'.",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_005"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_005"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_005"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Client sedang login pada '/client-dashboard'.",
+      "steps": "1. Klik aksi Logout pada menu akun Client (POST /logout)\n2. Amati halaman tujuan setelah logout\n3. Coba akses kembali '/client-dashboard' secara langsung",
+      "testData": "Endpoint: POST /logout\nAkses ulang: /client-dashboard",
+      "postconditions": "Sesi login Client berakhir dengan aman."
+    },
+    {
+      "key": "Client · Login · TC_LOG_006",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_006",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 14,
+      "scenario": "Verifikasi validasi form login Client dengan field kosong",
+      "expected": "Login ditolak sebelum autentikasi; muncul pesan validasi 'Email atau nomor telepon wajib diisi.' dan/atau 'Password wajib diisi.' beserta toast error (danger).",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_006"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_006"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_blank_fields_are_rejected_with_toast"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_006"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Halaman '/client-login' dapat diakses.",
+      "steps": "1. Biarkan field 'Email atau Nomor Telepon' dan 'Kata Sandi (Password)' kosong lalu klik 'Masuk Sekarang'\n2. Isi salah satu field saja (identifier kosong atau password kosong) lalu klik 'Masuk Sekarang'",
+      "testData": "Identifier: ''\nPassword: ''",
+      "postconditions": "Tidak ada sesi login terbentuk dan pengguna tetap di '/client-login'."
+    },
+    {
+      "key": "Client · Login · TC_LOG_007",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_007",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 15,
+      "scenario": "Verifikasi validasi format Email, Nomor Telepon, dan panjang Password tidak valid",
+      "expected": "Validasi menolak tiap input dengan pesan spesifik ('Format email tidak valid.', 'Nomor telepon harus berisi minimal 10 angka, dengan tanda + hanya di awal jika diperlukan.' / minimal 10 karakter, 'Password minimal 8 karakter.', atau batas maksimal 72 byte) serta toast error.",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_007"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_007"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_invalid_inputs_are_rejected"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_multibyte_password_over_72_bytes_is_rejected"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_007"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Halaman '/client-login' dapat diakses.",
+      "steps": "1. Isi identifier dengan email tidak valid (mis. 'amanda@') lalu submit\n2. Isi identifier dengan nomor telepon tidak valid (mis. '08123' atau '08abc4567890') lalu submit\n3. Isi identifier valid namun Password < 8 karakter (mis. 'short') atau > 72 byte lalu submit",
+      "testData": "Email salah: amanda@\nNo. HP salah: 08123 / 08abc4567890\nPassword salah: short / > 72 byte",
+      "postconditions": "Tidak ada sesi login terbentuk dan field password dikosongkan."
+    },
+    {
+      "key": "Client · Login · TC_LOG_008",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_008",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 16,
+      "scenario": "Verifikasi login Client gagal dengan kredensial tidak sesuai",
+      "expected": "Ketiga kasus ditolak dengan pesan error seragam 'Email/nomor telepon atau password tidak sesuai dengan akun pelanggan.' (mencegah account enumeration), field password dikosongkan, tidak menyimpan cookie identifier, dan percobaan gagal dicatat pada RateLimiter.",
       "layers": {
         "unit": "not_applicable",
         "integration": "planned",
@@ -975,21 +1050,252 @@
       },
       "match": {
         "unit": [],
-        "integration": [],
-        "e2e": []
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_008"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_invalid_credentials_show_same_error_without_logging_in"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_failed_login_does_not_save_or_replace_identifier"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_system_failure_shows_generic_toast_and_does_not_login"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_008"
+            ]
+          }
+        ]
       },
-      "note": "Ketidakjelasan sumber: tab Login berisi TC_REG dan skenario registrasi. Tidak dipetakan otomatis ke tes Login sampai acuan diklarifikasi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Client sudah login dan berada di halaman klinik",
-      "steps": "1. Buka halaman /clinic\n2. Cari nama 'Klinik Pending Test' pada kolom pencarian",
-      "testData": "Kata kunci: Klinik Pending Test",
-      "postconditions": "Klinik belum terverifikasi atau belum berlangganan aktif tidak dapat dipesan Client."
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Akun Client 'amanda@example.com' sudah terdaftar; halaman '/client-login' dapat diakses.",
+      "steps": "1. Masukkan email terdaftar dengan password salah lalu klik 'Masuk Sekarang'\n2. Masukkan email belum terdaftar dengan password sembarang lalu klik 'Masuk Sekarang'\n3. Masukkan nomor telepon belum terdaftar dengan password sembarang lalu klik 'Masuk Sekarang'",
+      "testData": "Email valid + Password: wrongpassword\nEmail tak terdaftar: unknown@example.com\nNo. HP tak terdaftar: 089999999999",
+      "postconditions": "Pengguna tetap berstatus guest di halaman '/client-login'."
+    },
+    {
+      "key": "Client · Login · TC_LOG_009",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_009",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 17,
+      "scenario": "Verifikasi pembatasan percobaan login gagal / Rate Limiting pada login Client (NFR-09)",
+      "expected": "Percobaan 1-5 menampilkan pesan kredensial tidak sesuai. Percobaan ke-6 ditolak oleh RateLimiter dengan pesan 'Terlalu banyak percobaan login. Coba lagi dalam X detik.'. Setelah durasi blokir habis, login dengan password benar berhasil ke '/client-dashboard'.",
+      "layers": {
+        "unit": "partial",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Login\\",
+              "tc_log_009"
+            ]
+          }
+        ],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_009"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_too_many_failures_are_throttled_and_allow_retry_after_timeout"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_009"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Halaman '/client-login' dapat diakses; counter rate limiter untuk identifier & IP uji masih bersih.",
+      "steps": "1. Lakukan percobaan login dengan email terdaftar dan password salah sebanyak 5 kali berturut-turut\n2. Lakukan percobaan login ke-6 (dengan password salah maupun password benar)\n3. Tunggu hingga durasi blokir (60 detik) selesai lalu login dengan password benar",
+      "testData": "Percobaan 1-5: Password salah\nPercobaan 6: Password benar (saat masih terblokir)\nSetelah 60 detik: Password benar",
+      "postconditions": "Proteksi brute-force NFR-09 berjalan pada login Client."
+    },
+    {
+      "key": "Client · Login · TC_LOG_010",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_010",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 18,
+      "scenario": "Verifikasi penolakan login Client dengan akun role lain atau akun terhapus (soft deleted)",
+      "expected": "Kedua percobaan ditolak oleh LoginClientAction (attemptWhen role === 'client' dan deleted_at === null) dengan pesan 'Email/nomor telepon atau password tidak sesuai dengan akun pelanggan.'.",
+      "layers": {
+        "unit": "not_applicable",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_010"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_other_roles_cannot_login_using_client_form"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_deleted_client_cannot_login"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_010"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Tersedia akun role owner/front_office dan akun Client dengan deleted_at != null di database.",
+      "steps": "1. Buka '/client-login'\n2. Masukkan kredensial akun role owner atau front_office lalu klik 'Masuk Sekarang'\n3. Masukkan kredensial akun Client yang berstatus soft deleted (deleted_at terisi) lalu klik 'Masuk Sekarang'",
+      "testData": "Akun Owner / Front Office terdaftar\nAkun Client dengan deleted_at != null",
+      "postconditions": "Akun non-client maupun akun terhapus tidak dapat membentuk sesi guard client."
+    },
+    {
+      "key": "Client · Login · TC_LOG_011",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_011",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 19,
+      "scenario": "Verifikasi penanganan kegagalan autentikasi Google SSO pada login Client",
+      "expected": "Sistem menolak login dan mengarahkan kembali ke '/client-login' dengan pesan error spesifik ('Sesi login Google tidak valid atau sudah kedaluwarsa...', 'Login Google dibatalkan...', 'Akun Google ini sudah terhubung dengan akun yang tidak dapat digunakan sebagai pelanggan.', atau 'Akun pelanggan ini sudah terhubung dengan akun Google lain.').",
+      "layers": {
+        "unit": "not_applicable",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_011"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientToastTest",
+              "google login error"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_011"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Halaman '/client-login' dapat diakses; konfigurasi Google OAuth aktif.",
+      "steps": "1. Akses '/auth/google/callback' dengan parameter state tidak cocok/kedaluwarsa atau parameter '?error=access_denied'\n2. Simulasikan callback Google SSO memakai email akun non-client atau akun Client yang sudah terhubung dengan google_id lain",
+      "testData": "Callback: state tidak valid / ?error=access_denied\nEmail Google milik role non-client / google_id berbeda",
+      "postconditions": "Tidak ada sesi login terbentuk dan data akun yang sudah ada tidak tertimpa."
+    },
+    {
+      "key": "Client · Login · TC_LOG_012",
+      "actor": "Client",
+      "module": "Login",
+      "tc": "TC_LOG_012",
+      "sheet": "[FIX] CL_MOD_02_Login",
+      "row": 20,
+      "scenario": "Verifikasi proteksi rute guest/auth dan tautan navigasi pada halaman Login Client (NFR-02)",
+      "expected": "1) Client yang sudah login otomatis diarahkan ke '/client-dashboard' oleh middleware guest:client. 2) Guest yang mengakses rute terproteksi diarahkan ke '/client-login' oleh middleware auth:client. 3) Tautan mengarahkan ke '/client-register' dan '/vendor-register'.",
+      "layers": {
+        "unit": "not_applicable",
+        "integration": "planned",
+        "e2e": "planned"
+      },
+      "match": {
+        "unit": [],
+        "integration": [
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\",
+              "tc_log_012"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Login\\ClientLoginTest",
+              "test_login_page_is_guest_only"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_guest_is_redirected_to_client_login"
+            ]
+          }
+        ],
+        "e2e": [
+          {
+            "all": [
+              "Tests\\Browser\\Client\\LoginPageTest",
+              "tc_log_012"
+            ]
+          }
+        ]
+      },
+      "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
+      "preconditions": "Tersedia kondisi Guest dan akun Client yang sedang login.",
+      "steps": "1. Sebagai Client yang sudah login, akses langsung URL '/client-login'\n2. Sebagai Guest (belum login), akses langsung '/client-dashboard', '/clinic', atau '/my-bookings'\n3. Sebagai Guest di '/client-login', klik tautan 'Daftar di sini' dan 'Daftar sebagai Mitra'",
+      "testData": "Client login -> /client-login\nGuest -> /client-dashboard, /clinic, /my-bookings\nTautan: /client-register, /vendor-register",
+      "postconditions": "Batasan akses guest/authenticated dan navigasi halaman login berfungsi sesuai spesifikasi."
     },
     {
       "key": "Client · Pencarian Klinik · TC_SEARCH_001",
       "actor": "Client",
       "module": "Pencarian Klinik",
       "tc": "TC_SEARCH_001",
-      "sheet": "CL_MOD_03_Pencarian Klinik",
+      "sheet": "[FIX] CL_MOD_03_Pencarian Klinik",
       "row": 9,
       "scenario": "Verifikasi tampilan daftar klinik aktif",
       "expected": "Sistem menampilkan daftar kartu klinik beserta nama klinik, alamat, badge kategori layanan, jumlah total klinik, dan tombol 'Lihat Klinik'.",
@@ -1020,7 +1326,7 @@
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Client sudah login dan berada di halaman klinik",
       "steps": "1. Buka halaman daftar klinik \n2. Amati daftar kartu klinik yang tampil",
-      "testData": "",
+      "testData": "URL: /clinic\nKata kunci: (kosong)\nKategori: Semua",
       "postconditions": "Daftar klinik aktif tampil tanpa error."
     },
     {
@@ -1028,7 +1334,7 @@
       "actor": "Client",
       "module": "Pencarian Klinik",
       "tc": "TC_SEARCH_002",
-      "sheet": "CL_MOD_03_Pencarian Klinik",
+      "sheet": "[FIX] CL_MOD_03_Pencarian Klinik",
       "row": 10,
       "scenario": "Verifikasi pencarian klinik berdasarkan kata kunci",
       "expected": "Sistem menampilkan ringkasan Hasil pencarian untuk “Sehat” dan hanya menampilkan klinik yang sesuai dengan kata kunci.",
@@ -1067,10 +1373,10 @@
       "actor": "Client",
       "module": "Pencarian Klinik",
       "tc": "TC_SEARCH_003",
-      "sheet": "CL_MOD_03_Pencarian Klinik",
+      "sheet": "[FIX] CL_MOD_03_Pencarian Klinik",
       "row": 11,
       "scenario": "Verifikasi filter klinik berdasarkan kategori layanan",
-      "expected": "Sistem menolak melanjutkan ke tahap 2 dan menampilkan validasi pada field wajib.",
+      "expected": "Saat tombol filter kategori 'Grooming' diklik, tombol berstatus aktif (aria-pressed='true'), parameter URL ?layanan=... tersinkron, dan daftar hanya menampilkan klinik aktif yang menyediakan layanan Grooming. Saat tombol 'Semua' diklik, filter direset dan seluruh klinik aktif kembali tampil.",
       "layers": {
         "unit": "not_applicable",
         "integration": "planned",
@@ -1099,14 +1405,14 @@
       "preconditions": "Client sudah login dan berada di halaman klinik",
       "steps": "1. Klik tombol filter kategori Grooming\n2. Amati daftar klinik yang muncul\n3. Klik tombol Semua",
       "testData": "Kategori: Grooming, Pet Hotel, Semua",
-      "postconditions": "Pengguna tetap di tahap 1; data tidak dikirim sebagai pendaftaran valid."
+      "postconditions": "Daftar klinik terfilter sesuai kategori layanan yang dipilih dan kembali menampilkan seluruh klinik aktif saat 'Semua' dipilih."
     },
     {
       "key": "Client · Pencarian Klinik · TC_SEARCH_004",
       "actor": "Client",
       "module": "Pencarian Klinik",
       "tc": "TC_SEARCH_004",
-      "sheet": "CL_MOD_03_Pencarian Klinik",
+      "sheet": "[FIX] CL_MOD_03_Pencarian Klinik",
       "row": 12,
       "scenario": "Verifikasi pencarian klinik dengan kata kunci tidak ditemukan",
       "expected": "Sistem menampilkan tampilan kosong dengan pesan Klinik belum ditemukan",
@@ -1136,7 +1442,7 @@
       },
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Client sudah login dan berada di halaman klinik",
-      "steps": "1. Ketik kata kunci acak/tidak terdaftar pada kolom pencarian\n2. Tunggu hasil ",
+      "steps": "1. Ketik kata kunci acak/tidak terdaftar pada kolom pencarian\n2. Tunggu hasil",
       "testData": "Kata kunci: KlinikAntariksaXYZ999",
       "postconditions": "Tidak ada error sistem; empty state tampil rapi."
     },
@@ -1145,7 +1451,7 @@
       "actor": "Client",
       "module": "Pencarian Klinik",
       "tc": "TC_SEARCH_005",
-      "sheet": "CL_MOD_03_Pencarian Klinik",
+      "sheet": "[FIX] CL_MOD_03_Pencarian Klinik",
       "row": 13,
       "scenario": "Verifikasi penyembunyian klinik non-aktif/belum terverifikasi",
       "expected": "Klinik tidak muncul dalam daftar hasil pencarian; sistem menampilkan Klinik belum ditemukan.",
@@ -1184,17 +1490,24 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_001",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 9,
       "scenario": "Verifikasi reservasi layanan Klinik / Medis berdasarkan slot waktu yang tersedia",
       "expected": "Sistem menampilkan toast sukses 'Reservasi berhasil dibuat. Menunggu konfirmasi vendor.' dan mengarahkan Client ke halaman '/my-bookings'. Data reservasi tampil pada tab Aktif dengan status 'Menunggu konfirmasi'.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Reservation\\",
+              "tc_resv_001"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -1216,14 +1529,14 @@
       "preconditions": "Client sudah login; klinik tujuan berstatus approved dengan langganan aktif, menyediakan layanan kategori Klinik / Medis (Clinic), jam operasional buka pada tanggal terpilih, dan kapasitas slot masih tersedia.",
       "steps": "1. Buka halaman profil klinik lalu klik tombol 'Buat Reservasi'\n2. Pada tahap 01 'Pilih layanan', pilih kategori 'Klinik / Medis'\n3. Pada tahap 02 'Pilih perawatan', pilih salah satu item perawatan medis\n4. Pada tahap 03 'Pilih jadwal', pilih tanggal kunjungan pada date strip atau kalender\n5. Pilih salah satu slot waktu yang berstatus 'Tersedia' (Pagi/Siang/Sore)\n6. Periksa 'Ringkasan reservasi' lalu klik tombol 'Tinjau reservasi'\n7. Pada modal 'Periksa reservasi', klik tombol 'Kirim permintaan reservasi'",
       "testData": "URL: /clinic/booking/{slug}\nKategori: Klinik / Medis\nPerawatan: Konsultasi & Vaksin (30 menit, Rp 150.000)\nTanggal kunjungan: Besok (H+1, hari operasional buka)\nJam kunjungan: 10:00 (10:00 - 10:30)\nEstimasi biaya: Rp 150.000\nKonfirmasi akhir: Kirim",
-      "postconditions": "1 record baru tersimpan pada tabel booking_clinics dengan status 'pending', booking_date dan time_slot sesuai pilihan."
+      "postconditions": "1 record baru tersimpan pada tabel booking_clinic dengan status 'pending', booking_date dan time_slot sesuai pilihan."
     },
     {
       "key": "Client · Reservasi · TC_RESV_002",
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_002",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 10,
       "scenario": "Verifikasi reservasi layanan Grooming berdasarkan slot waktu yang tersedia",
       "expected": "Sistem memvalidasi ketersediaan slot, menampilkan notifikasi sukses 'Reservasi berhasil dibuat. Menunggu konfirmasi vendor.', dan mengarahkan Client ke '/my-bookings'.",
@@ -1262,14 +1575,14 @@
       "preconditions": "Client sudah login; klinik tujuan aktif dan memiliki layanan Grooming dengan slot waktu tersedia pada tanggal terpilih.",
       "steps": "1. Buka halaman reservasi klinik tujuan\n2. Pilih kategori layanan 'Grooming'\n3. Pilih item perawatan Grooming\n4. Pilih tanggal kunjungan yang operasionalnya buka\n5. Pilih slot waktu tersedia pada bagian 'Pilih jam kunjungan'\n6. Klik 'Tinjau reservasi' lalu klik 'Kirim permintaan reservasi' pada modal",
       "testData": "URL: /clinic/booking/{slug}\nKategori: Grooming\nPerawatan: Grooming Lengkap (60 menit, Rp 85.000)\nTanggal kunjungan: Besok (H+1)\nJam kunjungan: 13:00 (13:00 - 14:00)\nEstimasi biaya: Rp 85.000",
-      "postconditions": "1 record baru tersimpan pada tabel booking_groomings dengan status 'pending'."
+      "postconditions": "1 record baru tersimpan pada tabel booking_grooming dengan status 'pending'."
     },
     {
       "key": "Client · Reservasi · TC_RESV_003",
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_003",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 11,
       "scenario": "Verifikasi reservasi layanan Pet Hotel berdasarkan rentang tanggal",
       "expected": "Sistem menghitung durasi 3 malam dan total Rp 300.000 secara akurat, menampilkan toast sukses, dan mengarahkan ke '/my-bookings'.",
@@ -1308,14 +1621,14 @@
       "preconditions": "Client sudah login; klinik tujuan aktif dan menyediakan layanan Pet Hotel dengan kapasitas tersedia pada rentang tanggal uji.",
       "steps": "1. Buka halaman reservasi klinik tujuan\n2. Pilih kategori layanan 'Pet Hotel'\n3. Pilih item kandang/paket menginap\n4. Pilih 'Tanggal check-in'\n5. Pilih 'Tanggal check-out'\n6. Periksa estimasi biaya pada sidebar lalu klik 'Tinjau reservasi'\n7. Klik 'Kirim permintaan reservasi' pada modal konfirmasi",
       "testData": "URL: /clinic/booking/{slug}\nKategori: Pet Hotel\nPerawatan: Kandang VIP Kucing (Rp 100.000 / malam)\nTanggal check-in: H+1\nTanggal check-out: H+4 (3 malam)\nEstimasi biaya: Rp 300.000 (Rp 100.000 x 3 malam)\nKonfirmasi akhir: Kirim",
-      "postconditions": "1 record baru tersimpan pada tabel booking_pet_hotels dengan status 'pending', start_date=H+1, end_date=H+4."
+      "postconditions": "1 record baru tersimpan pada tabel booking_pet_hotel dengan status 'pending', start_date=H+1, end_date=H+4."
     },
     {
       "key": "Client · Reservasi · TC_RESV_004",
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_004",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 12,
       "scenario": "Verifikasi fitur pintasan durasi menginap Pet Hotel & tombol 'Ubah data' pada modal",
       "expected": "Tombol 'Ubah data' menutup modal tanpa menyimpan reservasi. Setelah durasi diubah ke 3 malam dan dikonfirmasi ulang, reservasi tersimpan sesuai data terbaru (3 malam).",
@@ -1354,14 +1667,14 @@
       "preconditions": "Client berada di halaman '/clinic/booking/{slug}' dengan layanan Pet Hotel tersedia.",
       "steps": "1. Pilih kategori 'Pet Hotel', pilih item perawatan, dan pilih tanggal check-in\n2. Klik tombol pintasan durasi '2 malam'\n3. Klik 'Tinjau reservasi' untuk membuka modal 'Periksa reservasi'\n4. Klik tombol 'Ubah data' untuk menutup modal tanpa mengirim\n5. Ubah pilihan durasi menjadi '3 malam' lalu klik 'Tinjau reservasi' dan 'Kirim permintaan reservasi'",
       "testData": "Check-in: H+2, Item: Kandang VIP\nPintasan: 2 malam (endDate = H+4)\nDurasi di modal: 2 malam\nAksi: Ubah data\nPintasan baru: 3 malam (endDate = H+5)",
-      "postconditions": "Hanya 1 record booking_pet_hotels tersimpan dengan durasi 3 malam (H+2 s.d. H+5)."
+      "postconditions": "Hanya 1 record booking_pet_hotel tersimpan dengan durasi 3 malam (H+2 s.d. H+5)."
     },
     {
       "key": "Client · Reservasi · TC_RESV_005",
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_005",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 13,
       "scenario": "Verifikasi tombol rekomendasi tanggal terdekat tersedia pada layanan Klinik / Grooming",
       "expected": "Sistem otomatis mengubah tanggal kunjungan ke tanggal terdekat yang buka dan menampilkan daftar slot waktu tersedia (Pagi/Siang/Sore).",
@@ -1400,17 +1713,24 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_006",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 14,
       "scenario": "Verifikasi validasi ketika field layanan, perawatan, atau jadwal belum dipilih",
       "expected": "Tombol 'Tinjau reservasi' tetap non-aktif (disabled) disertai helper text penuntun ('Pilih kategori layanan untuk memulai' / 'Pilih jenis perawatan' / 'Pilih jam kunjungan untuk melanjutkan' / 'Pilih tanggal check-out untuk melanjutkan'). Jika dipaksa submit ke server, validasi menolak permintaan.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Reservation\\",
+              "tc_resv_006"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -1439,7 +1759,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_007",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 15,
       "scenario": "Verifikasi penolakan reservasi pada tanggal klinik tutup (is_closed)",
       "expected": "Pada date strip tombol hari tutup berstatus disabled dengan label 'Tutup'; pada bagian jam tampil pesan 'Vendor tutup pada tanggal ini.' dan validasi server menolak dengan pesan 'Vendor tutup pada tanggal tersebut.'.",
@@ -1478,17 +1798,24 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_008",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 16,
       "scenario": "Verifikasi batas rentang tanggal reservasi (tanggal masa lalu & batas maksimal ke depan)",
       "expected": "Seluruh input di luar rentang yang diizinkan ditolak oleh aturan validasi tanggal ('after_or_equal:today' dan 'before_or_equal:maxBookingDate').",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Client\\Reservation\\",
+              "tc_resv_008"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -1517,7 +1844,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_009",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 17,
       "scenario": "Verifikasi validasi tanggal check-out Pet Hotel tidak valid",
       "expected": "Kasus A ditolak dengan validasi tanggal check-out harus >= tanggal check-in ('after_or_equal:bookingDate'). Kasus B ditolak dengan pesan 'Lama menginap maksimal 30 malam.'.",
@@ -1563,7 +1890,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_010",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 18,
       "scenario": "Verifikasi penolakan slot waktu yang sudah lewat atau di luar jam operasional",
       "expected": "Pada UI, slot yang sudah lewat berstatus disabled ('Lewat'). Pada validasi server, BookingAction menolak dengan pesan 'Slot waktu sudah lewat.' atau 'Slot berada di luar jam operasional vendor.'.",
@@ -1602,7 +1929,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_011",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 19,
       "scenario": "Verifikasi penolakan reservasi saat kapasitas slot waktu atau rentang tanggal sudah penuh",
       "expected": "Sistem menolak pembuatan reservasi baru. Kasus A menampilkan error 'Slot sudah penuh.' (atau 'Jam yang dipilih sudah tidak tersedia...'). Kasus B menampilkan error 'Kapasitas pet hotel penuh pada rentang tanggal tersebut.'.",
@@ -1641,7 +1968,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_012",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 20,
       "scenario": "Verifikasi pencegahan double booking slot waktu (Klinik/Grooming) secara bersamaan",
       "expected": "Mekanisme transaksi & row locking (DB::transaction + lockForUpdate) memastikan hanya 1 akun Client yang berhasil membuat reservasi; akun kedua gagal dengan pesan 'Slot sudah penuh.'.",
@@ -1678,7 +2005,7 @@
       },
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial. Unit hanya validitas input. Pembuktian double booking harus memakai PostgreSQL nyata, proses/sesi berbeda, request benar-benar bersamaan, dan bukti row locking.",
       "preconditions": "Item layanan Klinik/Grooming memiliki sisa kapasitas 1 pada tanggal H+5 slot pukul 11:00. Tersedia 2 akun Client pada 2 sesi browser berbeda (Client A dan Client B).",
-      "steps": "1. Buka Browser 1 (login Client A) dan Browser 2 (login Client B) pada halaman '/clinic/booking/{slug}'\n2. Kedua sesi memilih layanan, item, tanggal H+5, dan slot 11:00 lalu membuka modal konfirmasi\n3. Klik tombol 'Kirim permintaan reservasi' pada kedua sesi secara bersamaan\n4. Periksa tabel booking_clinics / booking_groomings di PostgreSQL",
+      "steps": "1. Buka Browser 1 (login Client A) dan Browser 2 (login Client B) pada halaman '/clinic/booking/{slug}'\n2. Kedua sesi memilih layanan, item, tanggal H+5, dan slot 11:00 lalu membuka modal konfirmasi\n3. Klik tombol 'Kirim permintaan reservasi' pada kedua sesi secara bersamaan\n4. Periksa tabel booking_clinic / booking_grooming di PostgreSQL",
       "testData": "Item: Konsultasi (capacity = 1)\nTanggal: H+5, Slot: 11:00 (660 menit)\nEksekusi simultan/konkuren\nCek jumlah record pada tanggal & slot tsb",
       "postconditions": "0 kasus double booking pada PostgreSQL (NFR-04); total booking aktif pada slot tersebut tepat 1."
     },
@@ -1687,7 +2014,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_013",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 21,
       "scenario": "Verifikasi pencegahan double booking rentang tanggal (Pet Hotel) secara bersamaan",
       "expected": "Hanya 1 akun Client yang berhasil menyimpan reservasi; akun kedua ditolak dengan pesan 'Kapasitas pet hotel penuh pada rentang tanggal tersebut.'.",
@@ -1724,7 +2051,7 @@
       },
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial. Unit hanya validitas input. Pembuktian double booking harus memakai PostgreSQL nyata, proses/sesi berbeda, request benar-benar bersamaan, dan bukti row locking.",
       "preconditions": "Item Pet Hotel memiliki sisa kapasitas 1 pada rentang tanggal H+10 s.d. H+12. Tersedia 2 akun Client pada 2 sesi browser berbeda.",
-      "steps": "1. Login Client A di Browser 1 dan Client B di Browser 2, masing-masing membuka '/clinic/booking/{slug}'\n2. Kedua sesi memilih kategori Pet Hotel, item Kandang VIP, dan rentang tanggal beririsan\n3. Klik 'Kirim permintaan reservasi' pada kedua sesi secara bersamaan\n4. Periksa tabel booking_pet_hotels di PostgreSQL",
+      "steps": "1. Login Client A di Browser 1 dan Client B di Browser 2, masing-masing membuka '/clinic/booking/{slug}'\n2. Kedua sesi memilih kategori Pet Hotel, item Kandang VIP, dan rentang tanggal beririsan\n3. Klik 'Kirim permintaan reservasi' pada kedua sesi secara bersamaan\n4. Periksa tabel booking_pet_hotel di PostgreSQL",
       "testData": "Item: Kandang VIP (capacity = 1)\nClient A: H+10 s.d. H+12; Client B: H+11 s.d. H+13\nEksekusi simultan/konkuren\nCek jumlah record beririsan",
       "postconditions": "0 kasus double booking rentang tanggal di PostgreSQL (NFR-04); total booking aktif beririsan tepat 1."
     },
@@ -1733,7 +2060,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_014",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 22,
       "scenario": "Verifikasi pembatasan akses halaman reservasi oleh Guest atau Client berstatus Suspend",
       "expected": "Kasus A ditolak oleh middleware auth:client dan diarahkan ke halaman login ('/client-login'). Kasus B ditolak oleh middleware CheckFakeBookingLimit dan diarahkan ke '/client-blocked-account' dengan informasi akun diblokir.",
@@ -1772,7 +2099,7 @@
       "actor": "Client",
       "module": "Reservasi",
       "tc": "TC_RESV_015",
-      "sheet": "CL_MOD_04_Reservasi",
+      "sheet": "[FIX] CL_MOD_04_Reservasi",
       "row": 23,
       "scenario": "Verifikasi akses halaman reservasi untuk klinik non-aktif atau slug tidak valid",
       "expected": "Sistem menolak permintaan (firstOrFail) dan mengembalikan respon HTTP 404 Not Found.",
@@ -1811,7 +2138,7 @@
       "actor": "Client",
       "module": "Riwayat",
       "tc": "TC_HISTORY_001",
-      "sheet": "CL_MOD_05_Riwayat Klinik",
+      "sheet": "[FIX] CL_MOD_05_Riwayat Klinik",
       "row": 9,
       "scenario": "Verifikasi daftar reservasi aktif Client",
       "expected": "Sistem menampilkan daftar reservasi aktif lengkap dengan nama klinik, nama layanan, kategori, tanggal/jam, dan label status (Menunggu konfirmasi / Dikonfirmasi).",
@@ -1842,7 +2169,7 @@
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Client sudah login dan memiliki minimal 1 reservasi pending atau confirmed.",
       "steps": "1. Buka menu 'Reservasi saya & Riwayat' (/my-bookings)\n2. Pastikan tab Aktif terpilih\n3. Periksa informasi pada tiap kartu reservasi",
-      "testData": "",
+      "testData": "URL: /my-bookings\nTab: Aktif\nStatus booking uji: pending, confirmed",
       "postconditions": "Daftar reservasi aktif tampil akurat sesuai database."
     },
     {
@@ -1850,7 +2177,7 @@
       "actor": "Client",
       "module": "Riwayat",
       "tc": "TC_HISTORY_002",
-      "sheet": "CL_MOD_05_Riwayat Klinik",
+      "sheet": "[FIX] CL_MOD_05_Riwayat Klinik",
       "row": 10,
       "scenario": "Verifikasi daftar riwayat reservasi selesai/batal/ditolak",
       "expected": "Tab Riwayat dan halaman /history menampilkan reservasi yang telah selesai, dibatalkan, ditolak klinik, atau kedaluwarsa beserta status dan harganya.",
@@ -1881,7 +2208,7 @@
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Client sudah login dan memiliki reservasi berstatus completed, cancelled, rejected, atau expired.",
       "steps": "1. Pada /my-bookings, klik tab Riwayat\n2. Amati daftar kartu riwayat yang muncul",
-      "testData": "",
+      "testData": "URL: /my-bookings (tab Riwayat) & /history\nStatus booking uji: completed, cancelled, rejected, expired",
       "postconditions": "Seluruh riwayat reservasi Client tertampil dengan benar."
     },
     {
@@ -1889,7 +2216,7 @@
       "actor": "Client",
       "module": "Riwayat",
       "tc": "TC_HISTORY_003",
-      "sheet": "CL_MOD_05_Riwayat Klinik",
+      "sheet": "[FIX] CL_MOD_05_Riwayat Klinik",
       "row": 11,
       "scenario": "Verifikasi detail reservasi",
       "expected": "Modal detail terbuka menampilkan informasi lengkap klinik, jenis layanan, item perawatan, jadwal, harga, dan pesan status reservasi.",
@@ -1920,7 +2247,7 @@
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Client berada di /my-bookings dan memiliki minimal 1 reservasi.",
       "steps": "1. Klik tombol lihat detail pada salah satu kartu reservasi\n2. Periksa informasi pada detail-booking",
-      "testData": "",
+      "testData": "URL: /my-bookings\nAksi: Klik tombol lihat detail pada kartu reservasi",
       "postconditions": "Tidak ada error; modal dapat dibuka dan ditutup dengan lancar."
     },
     {
@@ -1928,7 +2255,7 @@
       "actor": "Client",
       "module": "Riwayat",
       "tc": "TC_HISTORY_004",
-      "sheet": "CL_MOD_05_Riwayat Klinik",
+      "sheet": "[FIX] CL_MOD_05_Riwayat Klinik",
       "row": 12,
       "scenario": "Verifikasi pencarian dan filter pada daftar reservasi",
       "expected": "Daftar reservasi terfilter secara dinamis sesuai seluruh kriteria yang dipilih dan badge jumlah filter aktif bertambah sesuai jumlah filter lanjutan.",
@@ -1959,15 +2286,15 @@
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Client berada di /my-bookings dan memiliki variasi reservasi (clinic, grooming, pet_hotel) dengan status berbeda.",
       "steps": "1. Ketik nama klinik/layanan di kolom pencarian\n2. Klik salah satu chip status (mis. Menunggu)\n3. Buka panel Filter lainnya, pilih Jenis layanan = Grooming dan isi rentang tanggal dateFrom/dateTo\n4. Ubah Urutkan",
-      "testData": "",
-      "postconditions": "Hasil filter menampilkan data yang sesuai saja.\t"
+      "testData": "Kata kunci: nama klinik/layanan\nChip status: Menunggu\nJenis layanan: Grooming\nRentang tanggal: dateFrom - dateTo",
+      "postconditions": "Hasil filter menampilkan data yang sesuai saja."
     },
     {
       "key": "Client · Riwayat · TC_HISTORY_005",
       "actor": "Client",
       "module": "Riwayat",
       "tc": "TC_HISTORY_005",
-      "sheet": "CL_MOD_05_Riwayat Klinik",
+      "sheet": "[FIX] CL_MOD_05_Riwayat Klinik",
       "row": 13,
       "scenario": "Verifikasi pembatalan reservasi berstatus pending",
       "expected": "Muncul toast sukses Reservasi dibatalkan., status reservasi berubah menjadi cancelled (Dibatalkan), dan berpindah ke tab Riwayat.",
@@ -2006,7 +2333,7 @@
       "actor": "Client",
       "module": "Riwayat",
       "tc": "TC_HISTORY_006",
-      "sheet": "CL_MOD_05_Riwayat Klinik",
+      "sheet": "[FIX] CL_MOD_05_Riwayat Klinik",
       "row": 14,
       "scenario": "Verifikasi penolakan pembatalan reservasi non-pending atau milik akun lain",
       "expected": "Tombol batal tidak tersedia untuk status selain pending; jika dipanggil langsung, sistem menolak dengan toast error Reservasi ini tidak bisa dibatalkan lagi..",
@@ -2037,7 +2364,7 @@
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
       "preconditions": "Client memiliki reservasi berstatus confirmed, dan ada reservasi pending milik Client B.",
       "steps": "1. Pada UI reservasi confirmed, periksa ketersediaan tombol batal\n2. Uji pemanggilan aksi cancel() secara langsung terhadap ID booking berstatus confirmed atau ID milik Client B",
-      "testData": "",
+      "testData": "Booking ID berstatus confirmed milik Client A\nBooking ID berstatus pending milik Client B\nAksi: cancel()",
       "postconditions": "Status booking confirmed dan booking milik Client lain tidak berubah."
     },
     {
@@ -2045,7 +2372,7 @@
       "actor": "Client",
       "module": "Profil & Suspend",
       "tc": "TC_PROF_001",
-      "sheet": "CL_MOD_06_Profile & Suspend Client",
+      "sheet": "[FIX] CL_MOD_06_Profile & Suspend Client",
       "row": 9,
       "scenario": "Verifikasi pembaruan profil Client dengan data valid",
       "expected": "Profil berhasil diperbarui, muncul notifikasi sukses, dan perubahan data serta avatar tampil pada halaman profil dan navbar akun.",
@@ -2061,6 +2388,36 @@
             "all": [
               "Tests\\Feature\\Client\\",
               "tc_prof_001"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_client_sees_profile_page_in_client_layout"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_client_can_update_profile_information"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_phone_number_is_optional"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_client_can_upload_avatar"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_cancelling_profile_edits_restores_saved_information"
             ]
           }
         ],
@@ -2084,7 +2441,7 @@
       "actor": "Client",
       "module": "Profil & Suspend",
       "tc": "TC_PROF_002",
-      "sheet": "CL_MOD_06_Profile & Suspend Client",
+      "sheet": "[FIX] CL_MOD_06_Profile & Suspend Client",
       "row": 10,
       "scenario": "Verifikasi ubah password dari halaman Profil Client",
       "expected": "Password berhasil diperbarui dengan hash bcrypt baru; muncul notifikasi sukses dan pengguna dapat login menggunakan password baru tersebut.",
@@ -2100,6 +2457,18 @@
             "all": [
               "Tests\\Feature\\Client\\",
               "tc_prof_002"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_client_can_change_password"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_cancelling_password_edit_clears_password_fields"
             ]
           }
         ],
@@ -2123,7 +2492,7 @@
       "actor": "Client",
       "module": "Profil & Suspend",
       "tc": "TC_PROF_003",
-      "sheet": "CL_MOD_06_Profile & Suspend Client",
+      "sheet": "[FIX] CL_MOD_06_Profile & Suspend Client",
       "row": 11,
       "scenario": "Verifikasi validasi input gagal pada pembaruan profil Client",
       "expected": "Sistem menolak pembaruan dan menampilkan pesan validasi spesifik (Email sudah terdaftar, Nomor WhatsApp / telepon minimal 10 digit, File harus berupa gambar, atau Ukuran gambar maksimal 2 MB).",
@@ -2139,6 +2508,30 @@
             "all": [
               "Tests\\Feature\\Client\\",
               "tc_prof_003"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_required_fields_are_validated"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_email_username_and_phone_must_be_unique"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_formatted_duplicate_phone_is_rejected_without_saving"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_invalid_avatar_shows_validation_without_rendering_a_preview"
             ]
           }
         ],
@@ -2162,7 +2555,7 @@
       "actor": "Client",
       "module": "Profil & Suspend",
       "tc": "TC_PROF_004",
-      "sheet": "CL_MOD_06_Profile & Suspend Client",
+      "sheet": "[FIX] CL_MOD_06_Profile & Suspend Client",
       "row": 12,
       "scenario": "Verifikasi ubah password gagal jika password lama salah atau konfirmasi tidak cocok",
       "expected": "Sistem menolak pembaruan password dan menampilkan pesan error bahwa password saat ini tidak sesuai.",
@@ -2179,6 +2572,12 @@
               "Tests\\Feature\\Client\\",
               "tc_prof_004"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Client\\Profile\\ClientProfileTest",
+              "test_password_change_rejects_wrong_current_password"
+            ]
           }
         ],
         "e2e": [
@@ -2194,14 +2593,14 @@
       "preconditions": "Client berada di bagian ubah password pada /profile.",
       "steps": "1. Isi Password Saat Ini dengan nilai salah\n2. Isi Password Baru dan Konfirmasi Password\n3. Klik simpan password",
       "testData": "Password Lama: Salah999\nPassword Baru: PassBaru2026\nKonfirmasi: PassBaru2026",
-      "postconditions": "Data profil lama tidak berubah di database."
+      "postconditions": "Password akun tetap menggunakan password lama."
     },
     {
       "key": "Client · Profil & Suspend · TC_PROF_005",
       "actor": "Client",
       "module": "Profil & Suspend",
       "tc": "TC_PROF_005",
-      "sheet": "CL_MOD_06_Profile & Suspend Client",
+      "sheet": "[FIX] CL_MOD_06_Profile & Suspend Client",
       "row": 13,
       "scenario": "Verifikasi tampilan peringatan dini fake booking di Dashboard Client",
       "expected": "Dashboard tetap dapat diakses dan sistem menampilkan banner peringatan kuning: Anda memiliki 3 pemesanan yang tidak hadir. Mencapai 5 akan menangguhkan akun Anda. (2 tersisa).",
@@ -2233,14 +2632,14 @@
       "preconditions": "Akun Client aktif dengan nilai count_fake_booking = 3 di tabel user_clients.",
       "steps": "1. Login sebagai Client tersebut\n2. Akses halaman /client-dashboard\n3. Amati bagian atas halaman dashboard",
       "testData": "count_fake_booking = 3",
-      "postconditions": "Password akun tetap menggunakan password lama."
+      "postconditions": "Banner peringatan dini fake booking tampil di Dashboard Client dan akun tetap dapat mengakses fitur Client."
     },
     {
       "key": "Client · Profil & Suspend · TC_PROF_006",
       "actor": "Client",
       "module": "Profil & Suspend",
       "tc": "TC_PROF_006",
-      "sheet": "CL_MOD_06_Profile & Suspend Client",
+      "sheet": "[FIX] CL_MOD_06_Profile & Suspend Client",
       "row": 14,
       "scenario": "Verifikasi pembatasan / suspend akun Client akibat fake booking berulang",
       "expected": "Middleware CheckFakeBookingLimit memblokir akses ke seluruh rute operasional Client dan mengarahkan pengguna ke /client-blocked-account dengan tampilan Akun Anda Telah Diblokir beserta alasan pemblokiran dan kontak banding.",
@@ -2302,6 +2701,11 @@
             "all": [
               "Tests\\Feature\\Owner\\",
               "tc_reg_001"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Registration\\RegisterVendorActionTest"
             ]
           }
         ],
@@ -2369,12 +2773,19 @@
       "scenario": "Verifikasi validasi field wajib kosong pada Langkah 1 dan Langkah 2 pendaftaran mitra",
       "expected": "Sistem menahan perpindahan langkah dan menampilkan pesan error validasi wajib diisi pada masing-masing field yang kosong.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\Registration\\",
+              "tc_reg_003"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -2493,12 +2904,19 @@
       "scenario": "Verifikasi format Email, panjang minimal No. Telepon (< 10 digit), dan Password (< 8 karakter)",
       "expected": "Validasi server menolak input dengan pesan format email tidak valid, nomor minimal 10 karakter, dan password minimal 8 karakter.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\Registration\\",
+              "tc_reg_006"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -2590,6 +3008,19 @@
               "Tests\\Feature\\Owner\\",
               "tc_log_001"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_login_page_shows_the_identifier_field"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"email\""
+            ]
           }
         ],
         "e2e": [
@@ -2617,17 +3048,115 @@
       "scenario": "Verifikasi login Owner menggunakan Nomor HP (08xx / +628xx) atau Username dan opsi 'Ingat Saya'",
       "expected": "Login berhasil ke '/admin'; cookie 'pawpaw_vendor_identifier' tersimpan dan field identifier otomatis terisi ketika halaman login dibuka ulang.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\Login\\",
+              "tc_log_002"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
               "Tests\\Feature\\Owner\\",
               "tc_log_002"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_phone_number_stored_with_country_code_matches_local_format"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_remember_cookie_stores_the_identifier_that_was_typed"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorRememberMeTest",
+              "test_login_with_remember_queues_identifier_cookie"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorRememberMeTest",
+              "test_login_without_remember_forgets_identifier_cookie"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorRememberMeTest",
+              "test_login_form_prefills_identifier_and_checks_remember_from_cookie"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorRememberMeTest",
+              "test_login_form_is_empty_without_cookie"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorRememberMeTest",
+              "test_provider_restores_active_staff_by_remember_token"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"username\""
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"username with other casing\""
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"phone as stored\""
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"phone with spaces and dashes\""
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"phone with country code\""
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"phone with plus country code\""
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_owner_can_login_with_email_username_or_phone_number",
+              "data set \"identifier with surrounding spaces\""
             ]
           }
         ],
@@ -2794,17 +3323,42 @@
       "scenario": "Verifikasi login Owner gagal dengan kredensial salah atau field kosong",
       "expected": "Field kosong memicu pesan wajib diisi; password salah memicu pesan SystemMessage::INVALID_CREDENTIALS ('Email, username, atau nomor HP atau password salah, atau akun tidak terdaftar.') dan tercatat pada RateLimiter.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\Login\\",
+              "tc_log_006"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
               "Tests\\Feature\\Owner\\",
               "tc_log_006"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_unknown_identifier_is_rejected"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_wrong_password_is_rejected_for_every_identifier_type"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_identifier_and_password_are_required"
             ]
           }
         ],
@@ -2891,6 +3445,24 @@
               "Tests\\Feature\\Owner\\",
               "tc_log_008"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_staff_of_another_mitra_cannot_login_here_by_username_or_phone"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorLoginIdentifierTest",
+              "test_front_office_can_login_with_username"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Login\\VendorRememberMeTest",
+              "test_provider_does_not_restore_ineligible_accounts"
+            ]
           }
         ],
         "e2e": [
@@ -2918,12 +3490,19 @@
       "scenario": "Verifikasi proteksi rute tanpa login (NFR-02), otorisasi lintas role (NFR-03), dan mitra belum aktif",
       "expected": "1) Guest diarahkan ke login (NFR-02). 2) Akses Owner ke '/super-admin/dashboard' ditolak (NFR-03 / redirect/403). 3) Mitra belum terverifikasi atau belum berlangganan aktif diarahkan ke '/payment/subscription' oleh EnsureVendorPaidSubscription.",
       "layers": {
-        "unit": "not_applicable",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [],
+        "unit": [
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\Login\\",
+              "tc_log_009"
+            ]
+          }
+        ],
         "integration": [
           {
             "all": [
@@ -2948,11 +3527,11 @@
       "postconditions": "Batasan akses per role dan status langganan terjaga."
     },
     {
-      "key": "Owner · Dashboard · TC_DSBR_001 · baris 9",
+      "key": "Owner · Dashboard · TC_DSBR_001",
       "actor": "Owner",
       "module": "Dashboard",
       "tc": "TC_DSBR_001",
-      "sheet": "OWN_MOD_03_Dashboard",
+      "sheet": "[FIX] OWN_MOD_03_Dashboard",
       "row": 9,
       "scenario": "Verifikasi tampilan ringkasan kinerja & daftar transaksi pada menu Dashboard",
       "expected": "Seluruh metrik ringkasan, grafik, layanan terpopuler, dan tabel transaksi terkini tampil akurat sesuai data reservasi klinik tersebut di database.",
@@ -2994,11 +3573,11 @@
       "postconditions": "Ringkasan kinerja dan laporan reservasi tampil tanpa error."
     },
     {
-      "key": "Owner · Dashboard · TC_DSBR_001 · baris 10",
+      "key": "Owner · Dashboard · TC_DSBR_002",
       "actor": "Owner",
       "module": "Dashboard",
-      "tc": "TC_DSBR_001",
-      "sheet": "OWN_MOD_03_Dashboard",
+      "tc": "TC_DSBR_002",
+      "sheet": "[FIX] OWN_MOD_03_Dashboard",
       "row": 10,
       "scenario": "Verifikasi filter rentang periode preset, tanggal kustom, dan granularitas grafik tren",
       "expected": "Kartu ringkasan, grafik tren, kontribusi layanan, layanan terpopuler, dan tabel transaksi ter-update sesuai rentang tanggal dan granularitas yang dipilih.",
@@ -3014,6 +3593,12 @@
               "Tests\\Unit\\Owner\\",
               "tc_dsbr_001_row_10_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\",
+              "tc_dsbr_002"
+            ]
           }
         ],
         "integration": [
@@ -3022,6 +3607,12 @@
               "Tests\\Feature\\Owner\\",
               "tc_dsbr_001_row_10_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\",
+              "tc_dsbr_002"
+            ]
           }
         ],
         "e2e": [
@@ -3029,6 +3620,12 @@
             "all": [
               "Tests\\Browser\\Owner\\",
               "tc_dsbr_001_row_10_"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Browser\\Owner\\",
+              "tc_dsbr_002"
             ]
           }
         ]
@@ -3040,11 +3637,11 @@
       "postconditions": "Filter periode & parameter URL (?periode=...&dari=...&sampai=...) tersinkron."
     },
     {
-      "key": "Owner · Dashboard · TC_DSBR_001 · baris 11",
+      "key": "Owner · Dashboard · TC_DSBR_003",
       "actor": "Owner",
       "module": "Dashboard",
-      "tc": "TC_DSBR_001",
-      "sheet": "OWN_MOD_03_Dashboard",
+      "tc": "TC_DSBR_003",
+      "sheet": "[FIX] OWN_MOD_03_Dashboard",
       "row": 11,
       "scenario": "Verifikasi pencarian, filter status pembayaran/pesanan, dan reset filter pada tabel transaksi",
       "expected": "Tabel transaksi hanya menampilkan baris yang cocok dengan kata kunci dan kedua filter; setelah klik 'Reset filter', seluruh filter kembali ke nilai default ('all', kosong).",
@@ -3060,6 +3657,12 @@
               "Tests\\Unit\\Owner\\",
               "tc_dsbr_001_row_11_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\",
+              "tc_dsbr_003"
+            ]
           }
         ],
         "integration": [
@@ -3068,6 +3671,12 @@
               "Tests\\Feature\\Owner\\",
               "tc_dsbr_001_row_11_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\",
+              "tc_dsbr_003"
+            ]
           }
         ],
         "e2e": [
@@ -3075,6 +3684,12 @@
             "all": [
               "Tests\\Browser\\Owner\\",
               "tc_dsbr_001_row_11_"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Browser\\Owner\\",
+              "tc_dsbr_003"
             ]
           }
         ]
@@ -3086,11 +3701,11 @@
       "postconditions": "Daftar transaksi kembali menampilkan semua data pada periode aktif."
     },
     {
-      "key": "Owner · Dashboard · TC_DSBR_001 · baris 12",
+      "key": "Owner · Dashboard · TC_DSBR_004",
       "actor": "Owner",
       "module": "Dashboard",
-      "tc": "TC_DSBR_001",
-      "sheet": "OWN_MOD_03_Dashboard",
+      "tc": "TC_DSBR_004",
+      "sheet": "[FIX] OWN_MOD_03_Dashboard",
       "row": 12,
       "scenario": "Verifikasi ekspor/unduh laporan transaksi ke format CSV",
       "expected": "Browser mengunduh file CSV ber-encoding UTF-8 dengan kolom: No. Transaksi, Tanggal, Detail Jadwal, Kategori, Layanan, Pelanggan, Total Bayar (Rp), Status Pembayaran, dan Status Pesanan sesuai filter aktif.",
@@ -3106,6 +3721,12 @@
               "Tests\\Unit\\Owner\\",
               "tc_dsbr_001_row_12_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\",
+              "tc_dsbr_004"
+            ]
           }
         ],
         "integration": [
@@ -3114,6 +3735,12 @@
               "Tests\\Feature\\Owner\\",
               "tc_dsbr_001_row_12_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\",
+              "tc_dsbr_004"
+            ]
           }
         ],
         "e2e": [
@@ -3121,6 +3748,12 @@
             "all": [
               "Tests\\Browser\\Owner\\",
               "tc_dsbr_001_row_12_"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Browser\\Owner\\",
+              "tc_dsbr_004"
             ]
           }
         ]
@@ -3132,11 +3765,11 @@
       "postconditions": "File laporan CSV berhasil diunduh dan terbaca rapi."
     },
     {
-      "key": "Owner · Dashboard · TC_DSBR_001 · baris 13",
+      "key": "Owner · Dashboard · TC_DSBR_005",
       "actor": "Owner",
       "module": "Dashboard",
-      "tc": "TC_DSBR_001",
-      "sheet": "OWN_MOD_03_Dashboard",
+      "tc": "TC_DSBR_005",
+      "sheet": "[FIX] OWN_MOD_03_Dashboard",
       "row": 13,
       "scenario": "Verifikasi tampilan dashboard & laporan saat tidak ada data reservasi/transaksi",
       "expected": "Kartu ringkasan menampilkan nilai nol (Rp 0 / 0 / 0%) tanpa crash; grafik & layanan terpopuler menampilkan pesan belum ada data; tabel menampilkan 'Tidak ada transaksi ditemukan'.",
@@ -3152,6 +3785,12 @@
               "Tests\\Unit\\Owner\\",
               "tc_dsbr_001_row_13_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\",
+              "tc_dsbr_005"
+            ]
           }
         ],
         "integration": [
@@ -3160,6 +3799,12 @@
               "Tests\\Feature\\Owner\\",
               "tc_dsbr_001_row_13_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\",
+              "tc_dsbr_005"
+            ]
           }
         ],
         "e2e": [
@@ -3167,6 +3812,12 @@
             "all": [
               "Tests\\Browser\\Owner\\",
               "tc_dsbr_001_row_13_"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Browser\\Owner\\",
+              "tc_dsbr_005"
             ]
           }
         ]
@@ -3178,11 +3829,11 @@
       "postconditions": "Tidak terjadi error pembagian nol atau null pointer."
     },
     {
-      "key": "Owner · Dashboard · TC_DSBR_001 · baris 14",
+      "key": "Owner · Dashboard · TC_DSBR_006",
       "actor": "Owner",
       "module": "Dashboard",
-      "tc": "TC_DSBR_001",
-      "sheet": "OWN_MOD_03_Dashboard",
+      "tc": "TC_DSBR_006",
+      "sheet": "[FIX] OWN_MOD_03_Dashboard",
       "row": 14,
       "scenario": "Verifikasi validasi rentang tanggal kustom tidak valid pada Dashboard Owner",
       "expected": "Validasi menolak dan menampilkan pesan error 'Tanggal akhir tidak boleh sebelum tanggal mulai.'. Rentang periode aktif dashboard tidak berubah.",
@@ -3198,6 +3849,12 @@
               "Tests\\Unit\\Owner\\",
               "tc_dsbr_001_row_14_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Unit\\Owner\\",
+              "tc_dsbr_006"
+            ]
           }
         ],
         "integration": [
@@ -3206,6 +3863,12 @@
               "Tests\\Feature\\Owner\\",
               "tc_dsbr_001_row_14_"
             ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\",
+              "tc_dsbr_006"
+            ]
           }
         ],
         "e2e": [
@@ -3213,6 +3876,12 @@
             "all": [
               "Tests\\Browser\\Owner\\",
               "tc_dsbr_001_row_14_"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Browser\\Owner\\",
+              "tc_dsbr_006"
             ]
           }
         ]
@@ -3283,6 +3952,12 @@
             "all": [
               "Tests\\Feature\\Owner\\",
               "tc_ops_002"
+            ]
+          },
+          {
+            "all": [
+              "Tests\\Feature\\Owner\\Operations\\VendorOperationHourActionTest",
+              "test_closed_day_is_saved_without_open_and_close_time"
             ]
           }
         ],
@@ -3660,9 +4335,9 @@
       "actor": "Owner",
       "module": "Profile Mitra",
       "tc": "TC_PROF_001",
-      "sheet": "OWN_MOD_06_Profile Mitra",
+      "sheet": "[FIX] OWN_MOD_06_Profile Mitra",
       "row": 9,
-      "scenario": "Verifikas+C2+B9:E13+B9:F13+C2+B9:E13+B9:H13+B9:G13+B9:H13",
+      "scenario": "Verifikasi pembaruan informasi dasar Profile Mitra (Email, Alamat, Kontak, Deskripsi) dengan data valid",
       "expected": "Muncul toast sukses 'Data berhasil diperbarui.', data terbaru tampil di form Profile Mitra serta tercermin pada halaman profil klinik di sisi Client.",
       "layers": {
         "unit": "partial",
@@ -3706,7 +4381,7 @@
       "actor": "Owner",
       "module": "Profile Mitra",
       "tc": "TC_PROF_002",
-      "sheet": "OWN_MOD_06_Profile Mitra",
+      "sheet": "[FIX] OWN_MOD_06_Profile Mitra",
       "row": 10,
       "scenario": "Verifikasi unggah / pembaruan Logo Mitra format valid (JPEG/PNG/WebP <= 2 MB)",
       "expected": "Logo dikonversi ke WebP dan disimpan di storage, muncul toast sukses, serta logo pada kartu profil dan header sidebar ter-update secara langsung.",
@@ -3745,7 +4420,7 @@
       "actor": "Owner",
       "module": "Profile Mitra",
       "tc": "TC_PROF_003",
-      "sheet": "OWN_MOD_06_Profile Mitra",
+      "sheet": "[FIX] OWN_MOD_06_Profile Mitra",
       "row": 11,
       "scenario": "Verifikasi pembaruan Nama Mitra memperbarui slug & mengarahkan ke subdomain baru",
       "expected": "Data tersimpan, slug vendor diperbarui, dan sistem otomatis mengarahkan browser ke halaman profil pada subdomain baru ('klinik-gagah-malang.{domain}/admin/profile-vendor').",
@@ -3784,7 +4459,7 @@
       "actor": "Owner",
       "module": "Profile Mitra",
       "tc": "TC_PROF_004",
-      "sheet": "OWN_MOD_06_Profile Mitra",
+      "sheet": "[FIX] OWN_MOD_06_Profile Mitra",
       "row": 12,
       "scenario": "Verifikasi validasi field wajib kosong, format email salah, dan keunikan data mitra (NFR-08)",
       "expected": "Sistem menolak penyimpanan dan menampilkan pesan validasi spesifik ('Nama mitra harus diisi', 'Format email tidak valid', 'Nama mitra sudah terdaftar', 'Email sudah terdaftar', 'Nomor kontak sudah terdaftar').",
@@ -3830,7 +4505,7 @@
       "actor": "Owner",
       "module": "Profile Mitra",
       "tc": "TC_PROF_005",
-      "sheet": "OWN_MOD_06_Profile Mitra",
+      "sheet": "[FIX] OWN_MOD_06_Profile Mitra",
       "row": 13,
       "scenario": "Verifikasi validasi file Logo tidak valid & pembatasan hak akses Front Office pada Profile Mitra",
       "expected": "1) Upload file tidak valid ditolak ('File harus berupa gambar' / 'Ukuran gambar maksimal 2 MB'). 2) Untuk Front Office, seluruh field dalam status disabled dan pemanggilan save() ditolak oleh VendorPolicy::update (HTTP 403).",
@@ -4221,7 +4896,7 @@
         ]
       },
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Pengguna (Owner/staff mitra) sudah login dan klinik memiliki beberapa data pada tabel booking_clinics.",
+      "preconditions": "Pengguna (Owner/staff mitra) sudah login dan klinik memiliki beberapa data pada tabel booking_clinic.",
       "steps": "1. Buka menu 'Bookings -> Clinic' pada sidebar ('/admin/booking-clinic')\n2. Periksa kolom Pelanggan, Layanan, Jadwal (tanggal & jam), Status, serta badge jumlah pending di sidebar\n3. Ketik nama pelanggan/layanan pada Search Input dan pilih filter Status (mis. Pending)",
       "testData": "URL: {subdomain}.domain/admin/booking-clinic\nCek daftar data ClinicBookingsTable\nSearch: Amanda\nFilter Status: Pending",
       "postconditions": "Daftar reservasi klinik tampil akurat dan terfilter."
@@ -4270,7 +4945,7 @@
       "preconditions": "Terdapat booking Clinic berstatus 'pending' pada halaman '/admin/booking-clinic'.",
       "steps": "1. Pada baris booking berstatus 'Pending', klik tombol aksi 'Konfirmasi'\n2. Periksa toast sukses dan perubahan badge menjadi 'Dikonfirmasi' (serta badge pending sidebar berkurang 1)\n3. Pada baris yang sama, klik tombol aksi 'Selesai'",
       "testData": "Booking ID: pending -> confirmed\nStatus baru: Dikonfirmasi\nBooking ID: confirmed -> completed",
-      "postconditions": "Status booking Clinic tersimpan sebagai 'completed' di tabel booking_clinics."
+      "postconditions": "Status booking Clinic tersimpan sebagai 'completed' di tabel booking_clinic."
     },
     {
       "key": "Owner · Booking Klinik · TC_BOOK_CLI_003",
@@ -4316,7 +4991,7 @@
       "preconditions": "Terdapat booking Clinic berstatus 'pending' pada '/admin/booking-clinic'.",
       "steps": "1. Pilih baris booking Clinic berstatus 'Pending'\n2. Klik tombol aksi 'Tolak'\n3. Periksa tampilan badge status dan riwayat reservasi di sisi Client",
       "testData": "Booking status: pending\nAksi: updateBookingStatus(..., 'rejected')\nStatus baru: Ditolak",
-      "postconditions": "Status booking tersimpan sebagai 'rejected' di booking_clinics."
+      "postconditions": "Status booking tersimpan sebagai 'rejected' di booking_clinic."
     },
     {
       "key": "Owner · Booking Klinik · TC_BOOK_CLI_004",
@@ -4467,7 +5142,7 @@
         ]
       },
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Pengguna (Owner/staff mitra) sudah login dan klinik memiliki data pada tabel booking_pet_hotels.",
+      "preconditions": "Pengguna (Owner/staff mitra) sudah login dan klinik memiliki data pada tabel booking_pet_hotel.",
       "steps": "1. Buka menu 'Bookings -> Pet Hotel' pada sidebar ('/admin/booking-pet-hotel')\n2. Periksa kolom 'Tanggal menginap' (start_date – end_date beserta jumlah malam) dan badge status\n3. Gunakan Search Input atau filter Layanan / Status / Tanggal menginap",
       "testData": "URL: {subdomain}.domain/admin/booking-pet-hotel\nFormat: d M Y – d M Y (X malam)\nFilter Status: Dikonfirmasi",
       "postconditions": "Data reservasi Pet Hotel tampil akurat."
@@ -4480,7 +5155,7 @@
       "sheet": "OWN_MOD_08_Bookings",
       "row": 15,
       "scenario": "Verifikasi konfirmasi (terima) dan penyelesaian reservasi Pet Hotel",
-      "expected": "Muncul toast sukses 'Status booking berhasil diperbarui.' pada tiap tahap dan status di booking_pet_hotels berubah bertahap menjadi 'confirmed' lalu 'completed'.",
+      "expected": "Muncul toast sukses 'Status booking berhasil diperbarui.' pada tiap tahap dan status di booking_pet_hotel berubah bertahap menjadi 'confirmed' lalu 'completed'.",
       "layers": {
         "unit": "not_applicable",
         "integration": "planned",
@@ -4562,7 +5237,7 @@
       "preconditions": "Terdapat booking Pet Hotel berstatus 'pending'.",
       "steps": "1. Pilih baris booking Pet Hotel berstatus 'Pending'\n2. Klik tombol 'Tolak'",
       "testData": "Booking status: pending\npending -> rejected",
-      "postconditions": "Status booking tersimpan sebagai 'rejected' di booking_pet_hotels."
+      "postconditions": "Status booking tersimpan sebagai 'rejected' di booking_pet_hotel."
     },
     {
       "key": "Owner · Booking Pet Hotel · TC_BOOK_HTL_004",
@@ -4713,7 +5388,7 @@
         ]
       },
       "note": "Migrasi mempertahankan expected spreadsheet. Keberadaan script atau hasil lolos tidak berarti semua langkah TC lengkap; review cakupan terpisah dari hasil eksekusi. Unit tambahan tidak dipaksakan untuk kontrak database, sesi, query, atau UI yang diperiksa pada integration/browser; unit yang tersedia hanya cakupan parsial.",
-      "preconditions": "Pengguna (Owner/staff mitra) sudah login dan klinik memiliki data pada tabel booking_groomings.",
+      "preconditions": "Pengguna (Owner/staff mitra) sudah login dan klinik memiliki data pada tabel booking_grooming.",
       "steps": "1. Buka menu 'Bookings -> Grooming' pada sidebar ('/admin/booking-grooming')\n2. Periksa kolom Pelanggan, Layanan, Jadwal (tanggal & jam), Status, dan badge angka pending pada menu Grooming\n3. Gunakan Search Input dan filter Status / Layanan / Tanggal",
       "testData": "URL: {subdomain}.domain/admin/booking-grooming\nCek daftar GroomingBookingsTable\nFilter Status: Pending",
       "postconditions": "Data reservasi Grooming tampil akurat."
@@ -4726,7 +5401,7 @@
       "sheet": "OWN_MOD_08_Bookings",
       "row": 20,
       "scenario": "Verifikasi konfirmasi (terima) dan penyelesaian reservasi Grooming",
-      "expected": "Muncul toast 'Status booking berhasil diperbarui.' pada setiap aksi dan status di booking_groomings berubah bertahap (pending -> confirmed -> completed).",
+      "expected": "Muncul toast 'Status booking berhasil diperbarui.' pada setiap aksi dan status di booking_grooming berubah bertahap (pending -> confirmed -> completed).",
       "layers": {
         "unit": "not_applicable",
         "integration": "planned",
@@ -4808,7 +5483,7 @@
       "preconditions": "Terdapat booking Grooming berstatus 'pending'.",
       "steps": "1. Pilih baris booking Grooming berstatus 'Pending'\n2. Klik tombol 'Tolak'",
       "testData": "Booking status: pending\npending -> rejected",
-      "postconditions": "Status booking tersimpan sebagai 'rejected' di booking_groomings."
+      "postconditions": "Status booking tersimpan sebagai 'rejected' di booking_grooming."
     },
     {
       "key": "Owner · Booking Grooming · TC_BOOK_GRM_004",
@@ -5404,19 +6079,12 @@
       "scenario": "Verifikasi tampilan kartu ringkasan dan daftar transaksi langganan mitra",
       "expected": "Kartu ringkasan menampilkan jumlah akurat dan tabel menampilkan daftar transaksi langganan seluruh mitra.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_transc_001"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -5450,19 +6118,12 @@
       "scenario": "Verifikasi pencarian dan filter status pada Manage Transaksi",
       "expected": "Tabel menyaring dan hanya menampilkan transaksi yang sesuai kata kunci dan status yang dipilih.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_transc_002"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -5496,7 +6157,7 @@
       "scenario": "Verifikasi modal 'Detail transaksi' beserta payload data gateway Midtrans",
       "expected": "Modal detail terbuka menampilkan seluruh rincian transaksi termasuk payload JSON dari Midtrans dan dapat ditutup dengan bersih.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
@@ -5542,19 +6203,12 @@
       "scenario": "Verifikasi pencarian/filter transaksi tanpa hasil dan penanganan ID tidak ditemukan",
       "expected": "1) Pencarian tanpa hasil menampilkan tabel kosong dengan rapi tanpa error. 2) ID tidak ditemukan ditolak oleh findOrFail (404).",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_transc_004"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -5588,7 +6242,7 @@
       "scenario": "Verifikasi proteksi read-only status transaksi dari manipulasi manual Super Admin",
       "expected": "Pada tabel dan modal detail hanya tersedia aksi 'Detail' (read-only); tidak ada tombol Edit/Ubah Status/Hapus karena status transaksi dikunci bersumber dari webhook Midtrans.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
@@ -5634,19 +6288,12 @@
       "scenario": "Verifikasi tampilan daftar, pencarian, dan filter pada menu Manage Mitra",
       "expected": "Tabel menampilkan daftar mitra beserta jumlah staff dan layanan yang akurat, dan filter menyaring data sesuai kriteria.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_mitr_001"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -5680,19 +6327,12 @@
       "scenario": "Verifikasi modal 'Detail' mitra pada Manage Mitra",
       "expected": "Seluruh informasi profil, koordinat, daftar staff, kategori layanan beserta item harga/durasi/kapasitas, dan jadwal operasional 7 hari tampil lengkap sesuai database.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_mitr_002"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -5726,7 +6366,7 @@
       "scenario": "Verifikasi pengubahan (Edit) data mitra lintas 4 tab (Profil, Staff & akun, Layanan, Jam operasional)",
       "expected": "Modal edit tertutup, muncul toast 'Data berhasil diperbarui.', tabel VendorsTable ter-refresh, dan seluruh perubahan di 4 tab tersimpan ke database.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
@@ -5772,7 +6412,7 @@
       "scenario": "Verifikasi validasi gagal pada tab Profil & Staff saat edit mitra (NFR-08)",
       "expected": "Validasi menolak penyimpanan dan menampilkan pesan error pada field terkait; modal tetap terbuka dan tidak ada data korup tersimpan.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
@@ -5818,7 +6458,7 @@
       "scenario": "Verifikasi validasi gagal pada tab Layanan & Jam operasional serta ID mitra tidak valid",
       "expected": "Validasi menolak input layanan/jam yang tidak sesuai aturan; pemanggilan ID mitra yang tidak ada mengembalikan HTTP 404 (firstOrFail).",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
@@ -5864,7 +6504,7 @@
       "scenario": "Verifikasi tampilan antrean, pencarian, dan filter mitra menunggu verifikasi",
       "expected": "Tabel hanya menampilkan daftar pengajuan mitra berstatus 'Pending' dengan toggle status 'Menunggu Verifikasi' dan mendukung pencarian/filter.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },
@@ -5910,19 +6550,12 @@
       "scenario": "Verifikasi persetujuan mitra baru (Pending -> Approved) melalui toggle / modal konfirmasi",
       "expected": "Muncul toast 'Data berhasil diperbarui.', kolom status_verification di tabel vendors berubah menjadi 'approved', dan mitra hilang dari antrean Pending.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_verif_002"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -5956,19 +6589,12 @@
       "scenario": "Verifikasi dampak setelah mitra disetujui terhadap halaman pembayaran langganan mitra",
       "expected": "Banner tunggu verifikasi tidak lagi tampil dan tombol 'Bayar Sekarang' kini aktif (enabled) sehingga Owner dapat melanjutkan pembayaran langganan.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_verif_003"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -6002,19 +6628,12 @@
       "scenario": "Verifikasi pembatalan konfirmasi verifikasi & tampilan antrean kosong",
       "expected": "1) Klik 'Batal' menutup modal dan status_verification mitra tetap 'pending'. 2) Pencarian tidak cocok menampilkan tabel kosong tanpa error.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "not_applicable",
         "integration": "planned",
         "e2e": "planned"
       },
       "match": {
-        "unit": [
-          {
-            "all": [
-              "Tests\\Unit\\SuperAdmin\\",
-              "tc_verif_004"
-            ]
-          }
-        ],
+        "unit": [],
         "integration": [
           {
             "all": [
@@ -6048,7 +6667,7 @@
       "scenario": "Verifikasi penanganan ID mitra tidak ada & mekanisme penolakan (Rejected) sesuai SKPL FR-16",
       "expected": "1) ID tidak ditemukan diabaikan secara aman tanpa error 500 dan tidak mengubah record lain. 2) Catatan QA: sesuai SKPL FR-16, Admin dapat menolak pengajuan mitra ('Rejected'); pada implementasi saat ini, halaman Verification Mitra hanya menyediakan toggle Pending/Approved, sedangkan pengubahan ke 'Rejected' tersedia di menu Manage Mitra -> Edit -> Status verifikasi.",
       "layers": {
-        "unit": "unreviewed",
+        "unit": "partial",
         "integration": "planned",
         "e2e": "planned"
       },

@@ -38,6 +38,15 @@ class ReservationRulesAndPriceTest extends IsolatedComponentTestCase
         return $component;
     }
 
+    public function test_client_tc_resv_001_clinic_cost_is_per_visit_without_database(): void
+    {
+        $component = $this->booking(hotel: false, price: 150000);
+        $component->timeSlot = '660';
+
+        $this->assertSame(150000, $component->totalPrice());
+        $this->assertTrue($component->canSubmit());
+    }
+
     public function test_client_tc_resv_002_grooming_cost_is_per_visit_without_database(): void
     {
         $component = $this->booking(hotel: false, price: 85000);
@@ -72,6 +81,77 @@ class ReservationRulesAndPriceTest extends IsolatedComponentTestCase
         $this->assertSame(now()->addDays(5)->toDateString(), $component->endDate);
         $this->assertSame(3, $component->totalNights());
         $this->assertSame(300000, $component->totalPrice());
+    }
+
+    public function test_client_tc_resv_006_helper_text_and_rules_guard_incomplete_selection(): void
+    {
+        $component = $this->booking(hotel: false, price: 150000);
+
+        $component->vendorServiceId = '';
+        $component->vendorServiceItemId = '';
+        $component->timeSlot = '';
+        $this->assertFalse($component->canSubmit());
+        $this->assertSame('Pilih kategori layanan untuk memulai', $component->helperText());
+
+        $component->vendorServiceId = '1';
+        $this->assertFalse($component->canSubmit());
+        $this->assertSame('Pilih jenis perawatan', $component->helperText());
+
+        $component->vendorServiceItemId = '1';
+        $this->assertFalse($component->canSubmit());
+        $this->assertSame('Pilih jam kunjungan untuk melanjutkan', $component->helperText());
+
+        $hotel = $this->booking(hotel: true, price: 100000);
+        $hotel->endDate = '';
+        $this->assertFalse($hotel->canSubmit());
+        $this->assertSame('Pilih tanggal check-out untuk melanjutkan', $hotel->helperText());
+
+        $validator = $this->validatorFor($component, [
+            'vendorServiceId' => '',
+            'vendorServiceItemId' => '',
+            'bookingDate' => $component->bookingDate,
+            'endDate' => '',
+            'timeSlot' => '',
+        ], $this->componentRules($component, 'reservationRules', [false]));
+
+        $this->assertTrue($validator->fails());
+        $this->assertArrayHasKey('vendorServiceId', $validator->errors()->toArray());
+        $this->assertArrayHasKey('vendorServiceItemId', $validator->errors()->toArray());
+        $this->assertArrayHasKey('timeSlot', $validator->errors()->toArray());
+    }
+
+    /** @return array<string, array{bool, int, bool}> */
+    public static function bookingDateBoundaries(): array
+    {
+        return [
+            'clinic yesterday rejected' => [false, -1, false],
+            'clinic 30 days accepted' => [false, 30, true],
+            'clinic 31 days rejected' => [false, 31, false],
+            'pet hotel 90 days accepted' => [true, 90, true],
+            'pet hotel 91 days rejected' => [true, 91, false],
+        ];
+    }
+
+    #[DataProvider('bookingDateBoundaries')]
+    public function test_client_tc_resv_008_actual_rules_enforce_booking_date_range(bool $hotel, int $dayOffset, bool $valid): void
+    {
+        $component = $this->booking(hotel: $hotel);
+        $bookingDate = now()->addDays($dayOffset)->toDateString();
+        $component->bookingDate = $bookingDate;
+        $endDate = $hotel ? now()->addDays($dayOffset + 1)->toDateString() : '';
+
+        $validator = $this->validatorFor($component, [
+            'vendorServiceId' => '1',
+            'vendorServiceItemId' => '1',
+            'bookingDate' => $bookingDate,
+            'endDate' => $endDate,
+            'timeSlot' => $hotel ? '' : '660',
+        ], $this->componentRules($component, 'reservationRules', [$hotel]));
+
+        $this->assertSame($valid, $validator->passes());
+        if (! $valid) {
+            $this->assertArrayHasKey('bookingDate', $validator->errors()->toArray());
+        }
     }
 
     public static function checkoutRanges(): array

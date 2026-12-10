@@ -1,5 +1,6 @@
 <?php
 
+use App\Notifications\ClientResetPassword;
 use App\Notifications\VendorResetPassword;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Events\QueryExecuted;
@@ -36,6 +37,16 @@ if (! $app->environment('testing') || config('database.default') !== $expectedCo
     || config('database.connections.'.$expectedConnection.'.url')) {
     throw new RuntimeException('E2E database configuration does not match the isolated test environment.');
 }
+
+Event::listen(NotificationSent::class,
+    static function (NotificationSent $event) use ($runtime): void {
+        if ($event->notification instanceof ClientResetPassword && $event->channel === 'mail') {
+            file_put_contents($runtime.'/client-reset-links.jsonl', json_encode([
+                'email' => $event->notifiable->email,
+                'url' => $event->notification->toMail($event->notifiable)->actionUrl,
+            ], JSON_THROW_ON_ERROR).PHP_EOL, FILE_APPEND | LOCK_EX);
+        }
+    });
 
 if (getenv('PAWPAW_E2E_OWNER_LOGIN') === '1') {
     // Capture the URL after the real notification renders through the array mail transport.

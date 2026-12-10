@@ -122,3 +122,99 @@ Laporan gabungan HTML terverifikasi: `test-results/reports/all/index.html` (data
 Renderer menghasilkan HTML disertai peringatan ketika JUnit belum lengkap akibat proses terputus. Fase tanpa hasil valid tidak dianggap lolos. Perubahan working tree selama fase dicatat sebagai peringatan provenance. Screenshot, source halaman, console browser, JUnit, dan metadata setiap eksekusi tetap tersimpan pada folder run yang berbeda. Hasil proses diagnostik yang dihentikan tidak menggantikan hasil eksekusi lengkap.
 
 Perintah aktif: `node tests/Reporting/run.mjs --batch all`; pilih aktor dengan `--batch client`, `--batch owner`, atau `--batch super-admin`. Pilih lapisan dengan `--only unit,integration` atau `--only e2e`. Untuk menggabungkan hasil tersimpan dengan inventaris terbaru tanpa menjalankan ulang tes, ulangi `--report <folder-run>` beserta `--inventory tests/Reporting/inventory.json --output <index.html>`. Perintah config management/workflow di bagian historis di atas berasal dari penataan sebelumnya.
+
+## Super Admin: Transaction, Manage Mitra, dan Verification Mitra — 10 Desember 2026
+
+Seluruh 15 identitas TC tersisa untuk Super Admin (`ADM_MOD_04_Manage Transaction` `TC_TRANSC_001–005`, `ADM_MOD_05_Manage Mitra` `TC_MITR_001–005`, `ADM_MOD_06_Verification Mitra` `TC_VERIF_001–005`) telah dibuatkan script otomatis lintas Unit terisolasi, Integration PostgreSQL, dan Laravel Dusk E2E serta diverifikasi pada `2026-12-10T06-49-30-207Z-super-admin-fe609b6b` dan pengujian ulang `2026-12-10T09-49-33-031Z-super-admin-40a6c509` (keduanya `sourceChangedDuringPhase: false`):
+
+| Lapisan | Lolos | Gagal | Error | Skip | Keterangan |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Unit terisolasi | 25 | 0 | 0 | 0 | `TransactionRulesTest`, `ManageMitraRulesTest`, `VerificationRulesTest` (`TC_TRANSC_001/002/004`, `TC_MITR_001/002`, `TC_VERIF_002/003/004` berstatus `not_applicable` untuk unit) |
+| Integration PostgreSQL | 27 | 0 | 0 | 0 | `SuperAdminTransactionTest`, `SuperAdminManageMitraTest`, `SuperAdminVerificationTest` |
+| Dusk E2E | 17 | 0 | 0 | 0 | `ManageTransactionsTest`, `ManageMitraTest`, `VerificationMitraTest` |
+| **Total 3 modul baru** | **69** | **0** | **0** | **0** | **15/15 TC terpetakan, 0 skip; tanpa panggilan Midtrans sungguhan** |
+
+Catatan batas & observasi faktual:
+- `TC_TRANSC_001–005`: kartu ringkasan dan tabel memakai data fixture DB (`vendor_payments`), tidak melakukan transaksi Midtrans nyata; status transaksi terverifikasi read-only.
+- `TC_MITR_005`: validasi server menolak harga negatif (`-100`), durasi/kapasitas `0`, dan format jam `25:99` dengan error Livewire serta menjaga database tetap utuh; pada template Blade tab Layanan/Jam operasional saat ini `<flux:error>` hanya terpasang pada `items.*.name` (bukan pada input harga/durasi/kapasitas/jam).
+- `TC_VERIF_002–003`: toggle PowerGrid membuka modal konfirmasi `Verifikasi Mitra?` sebelum mengubah status ke `approved`; halaman `/payment/subscription` Owner terverifikasi menampilkan banner `Menunggu verifikasi` dan tombol `Bayar Sekarang` `disabled` sebelum disetujui, lalu menghilangkan banner dan mengaktifkan tombol setelah disetujui (tanpa mengklik pembayaran Midtrans).
+- `TC_VERIF_005`: halaman Verification Mitra hanya menyediakan toggle Pending/Approved; penolakan ke status `rejected` diverifikasi melalui `Manage Mitra -> Edit -> Status verifikasi` sesuai catatan QA pada spreadsheet.
+
+Laporan gabungan seluruh aktor diperbarui di `test-results/reports/all/index.html` (10 run terverifikasi, 634 tes unik tanpa penghitungan ganda: **102/150 TC terpetakan**, termasuk **32/32 TC Super Admin**; 196/196 lampiran bukti valid). Ini merupakan hasil gabungan beberapa eksekusi, bukan satu full run tunggal pada source terakhir.
+
+## Sinkronisasi 146 TC Aktif, Client Login (TC_LOG_001–012), dan Laporan Bug QA — 10 Desember 2026
+
+Inventaris lokal `tests/Reporting/inventory.json` telah disinkronkan dengan **20 tab visible aktif** pada [spreadsheet final](https://docs.google.com/spreadsheets/d/1RyzOjtuJfcQ0u6AIVS_Kiy4MBJ6ZEMR5dTGvDpikSG8/edit), turun dari 150 TC lama menjadi **146 TC aktif**:
+- **Client (6 tab, 58 TC)**: `[FIX] CL_MOD_01_Registrasi` (14, `TC_REG_015` dihapus), `[FIX] CL_MOD_02_Login` (12: `TC_LOG_001–012`), `[FIX] CL_MOD_03_Pencarian Klinik` (5), `[FIX] CL_MOD_04_Reservasi` (15), `[FIX] CL_MOD_05_Riwayat Klinik` (6), `[FIX] CL_MOD_06_Profile & Suspend Client` (6).
+- **Owner (8 tab, 56 TC)**: `OWN_MOD_01_Registrasi` (7), `OWN_MOD_02_Login` (9), `[FIX] OWN_MOD_03_Dashboard` (6: `TC_DSBR_001–006`), `OWN_MOD_04_Mitra Operations` (5), `OWN_MOD_05_Mitra Services` (5), `[FIX] OWN_MOD_06_Profile Mitra` (5), `OWN_MOD_07_Manage Staff` (4), `OWN_MOD_08_Bookings` (15).
+- **Super Admin (6 tab, 32 TC)**: `ADM_MOD_01_Login` (6), `ADM_MOD_02_Dashboard` (5), `ADM_MOD_03_Manage Users` (6), `ADM_MOD_04_Manage Transaction` (5), `ADM_MOD_05_Manage Mitra` (5), `ADM_MOD_06_Verification Mitra` (5).
+
+### Verifikasi Client Login (`[FIX] CL_MOD_02_Login`, `TC_LOG_001–012`)
+
+Seluruh 12 TC Client Login telah dipetakan dan dilengkapi lintas lapisan (`Tests\Unit\Client\Login\LoginRulesTest`, `Tests\Feature\Client\Login\ClientLoginTest`, `Tests\Feature\Client\Login\ClientLoginFlowsTest`, `Tests\Feature\Client\Login\ClientToastTest`, dan `Tests\Browser\Client\LoginPageTest`):
+
+| Lapisan | Lolos | Gagal | Error | Skip | Run terverifikasi |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Unit terisolasi | 17 | 0 | 0 | 0 | `2026-12-10T11-19-42-150Z-client-aa349b0d` |
+| Integration PostgreSQL | 42 | 0 | 0 | 0 | `2026-12-10T11-19-42-150Z-client-aa349b0d` |
+| Dusk E2E | 12 | 0 | 0 | 0 | `aa349b0d` (8) + `2d1f1618` (3) + `eaa84e6b` (1) |
+| **Total Client Login** | **71** | **0** | **0** | **0** | **12/12 TC terpetakan, 0 skip** |
+
+Catatan batas Client Login:
+- `TC_LOG_003` & `TC_LOG_011`: alur Google OAuth lengkap (redirect PKCE, token exchange, linking/register akun, penolakan akun non-client & `google_id` berbeda) diverifikasi pada Integration menggunakan `Http::fake()` + `Http::preventStrayRequests()` tanpa kredensial/jaringan Google sungguhan; Dusk E2E memverifikasi pemicu tombol `Masuk dengan Google` (redirect ke `accounts.google.com` atau guard unconfigured) serta penolakan callback `state` tidak valid / `access_denied`.
+- `TC_LOG_004`: reset password Dusk menggunakan mail transport `array` dengan notifikasi `ClientResetPassword` asli yang ditangkap harness terisolasi (`client-reset-links.jsonl`), tanpa mengirim email eksternal.
+
+### Rekap Laporan Gabungan Terbaru (146 / 146 TC Aktif — 100% Tercakup)
+
+Empat modul yang sebelumnya memiliki celah cakupan juga telah dilengkapi dan diverifikasi lintas Unit terisolasi, Integration PostgreSQL, dan Laravel Dusk E2E (`0` gagal, `0` error, `0` skip):
+- `Client · Registrasi` (`TC_REG_001–014`): `RegistrationRulesTest` (12/12 Unit), `ClientRegistrationTest` + `RegistrationNameBoundaryTest` (19/19 Integration), `RegistrationTest` (14/14 Dusk) — run `9f1cca88` + `9193d086`.
+- `Client · Reservasi` (`TC_RESV_001–015`): tambahan `TC_RESV_001, 005–008, 010–011, 014–015` pada `ReservationRulesAndPriceTest` (7/7 Unit baru), `ReservationTest` (9/9 Integration baru), dan `Browser\Client\ReservationTest` (11/11 Dusk baru) — run `2fcb381b` + `87ecef72`.
+- `Owner · Registrasi` (`TC_REG_001–007`): tambahan `TC_REG_001–003, 005–006` pada `Owner\Registration\RegistrationRulesTest`, `OwnerRegistrationTest`, dan `Browser\Owner\RegistrationTest` — run `65c4b017`.
+- `Owner · Login` (`TC_LOG_001–009`): tambahan `TC_LOG_001–002, 006, 008–009` pada `Owner\Login\LoginRulesTest`, `OwnerLoginTest`, dan `Browser\Owner\LoginTest` — run `61ac9caf` + `f5e323e5`.
+
+Laporan HTML gabungan: `test-results/reports/all/index.html` (data mesin: `test-results/reports/all/report-data.json`). **Catatan provenance**: angka berikut adalah gabungan **20 run terverifikasi** (`6ff7af08`, `c43582cd`, `37bcdd47`, `7a82d214`, `b69119ba`, `06cace25`, `eaf0c83f`, `e0bb9399`, `fe609b6b`, `40a6c509`, `aa349b0d`, `2d1f1618`, `eaa84e6b`, `9f1cca88`, `9193d086`, `2fcb381b`, `87ecef72`, `65c4b017`, `61ac9caf`, `f5e323e5`) dengan deduplikasi tanpa penghitungan ganda — **bukan satu full run tunggal** pada seluruh source terakhir.
+
+| Lapisan | Total unik | Lolos | Gagal | Error | Skip |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unit terisolasi | 185 | 183 | 2 | 0 | 0 |
+| Integration PostgreSQL | 369 | 350 | 14 | 5 | 0 |
+| Dusk E2E | 209 | 190 | 17 | 2 | 0 |
+| **Total PHP/Dusk gabungan** | **763** | **723** | **33** | **7** | **0** |
+| Node frontend & renderer (`tests/Frontend/*.test.mjs`) | 3 suite / 25 tes | Lulus semua | 0 | 0 | 0 |
+
+- **Cakupan inventaris**: **146 / 146 TC aktif (`100%`)**, `missingCoverage: 0`.
+- **Duplikasi baris**: `0`; **lampiran bukti hilang**: `0`; **tes di luar 146 TC (shared/infrastruktur)**: `10` (`LandingPageTest`, `LandingNavigationTest`, `VendorSeederTest`, `VendorServiceCategoryMigrationTest`).
+- **Seluruh 40 baris non-pass (33 gagal, 7 error)** terpetakan ke **15 TC temuan bug aplikasi/skema** dan **1 TC kendala environment lokal** (`0` bug skrip).
+
+### Daftar Temuan Bug Aplikasi untuk Tim Developer (15 TC)
+
+Seluruh temuan berikut dipertahankan sesuai ekspektasi spreadsheet (tidak ada penurunan assertion maupun perubahan source produksi):
+
+| No | Aktor | Modul | ID TC | Perilaku Aktual | Ekspektasi Spreadsheet | Lapisan Terdampak |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 1 | Client | Pencarian Klinik | `TC_SEARCH_005` | Penyimpanan status subscription `expired` ditolak constraint check PostgreSQL (`SQLSTATE[23514]`), walau enum aplikasi memiliki `expired`. | Klinik dengan status subscription `expired` dapat direpresentasikan & disembunyikan dari daftar pencarian aktif. | Integration (error), E2E (error) |
+| 2 | Client | Riwayat Klinik | `TC_HISTORY_002` | Route `/history` tidak memuat booking `pending` yang sudah lewat tanggal (expired pending), sedangkan `/my-bookings` tab Riwayat memuatnya. | Tab/halaman Riwayat menampilkan riwayat selesai, dibatalkan, ditolak, termasuk pending kedaluwarsa secara konsisten. | Integration (failed), E2E (error) |
+| 3 | Owner | Registrasi | `TC_REG_004` | Validasi server menerima email/nomor telepon Owner yang sama dengan Mitra ketika data Mitra belum tersimpan (hanya UI yang memblokir tombol). | Server menolak konflik email/kontak yang sama antara Mitra dan Pemilik sebelum tersimpan. | Unit (2 failed), Integration (2 failed) |
+| 4 | Owner | Login | `TC_LOG_007` | Error JavaScript Alpine (`missing ) after argument list` / `seconds is not defined`) membuat banner countdown lockout tidak tampil & tombol Masuk tetap aktif (meski server memblokir percobaan ke-6 dan pulih setelah TTL). | Saat lockout aktif, tampil countdown sisa waktu blokir dan tombol submit dinonaktifkan hingga durasi berakhir. | E2E (failed) |
+| 5 | Owner | Dashboard | `TC_DSBR_002` | Pada rentang tanggal kustom (mis. tanggal 1–4 bulan berjalan), grafik tren bulanan memperluas rentang ke 6 bulan dan memasukkan transaksi bulan sebelumnya (Rp510.000 vs ringkasan Rp410.000). | Grafik tren mengikuti rentang tanggal kustom yang dipilih pengguna. | Integration (failed), E2E (failed) |
+| 6 | Owner | Operations | `TC_OPS_004` | Jam operasional terbalik/sama diterima tanpa error validasi; jam buka/tutup kosong pada hari buka lolos validasi ke query PostgreSQL dan memicu `SQLSTATE[22007]` / HTTP 500. | Sistem menolak jam buka ≥ jam tutup serta menolak jam buka/tutup kosong dengan pesan validasi tanpa HTTP 500. | Integration (2 failed, 2 error), E2E (4 failed) |
+| 7 | Owner | Profile Mitra | `TC_PROF_005` | Upload file PDF pada logo Mitra memanggil `temporaryUrl()` sebelum validasi file sehingga memunculkan `FileNotPreviewableException` / HTTP 500. | File non-gambar (PDF) ditolak dengan pesan validasi yang rapi tanpa exception/HTTP 500. | Integration (error), E2E (failed) |
+| 8 | Owner | Booking Klinik | `TC_BOOK_CLI_001` | Penghitung badge sidebar menjumlahkan `pending` + `confirmed` (hasil 2 untuk 1 pending + 1 confirmed). | Badge sidebar menampilkan jumlah pesanan berstatus `pending` saja (seharusnya 1). | Integration (failed), E2E (failed) |
+| 9 | Owner | Booking Klinik | `TC_BOOK_CLI_002` | Setelah pesanan `pending` terakhir dikonfirmasi menjadi `confirmed`, badge tetap bernilai 2 (transisi status, DB, toast, & sisi Client tetap benar). | Badge berkurang menjadi 0 setelah tidak ada pesanan `pending` tersisa. | Integration (failed), E2E (failed) |
+| 10 | Owner | Booking Pet Hotel | `TC_BOOK_HTL_001` | Penghitung badge sidebar memasukkan `confirmed` bersama `pending` (hasil 2, seharusnya 1). | Badge menampilkan jumlah pesanan `pending` saja (1). | Integration (failed), E2E (failed) |
+| 11 | Owner | Booking Pet Hotel | `TC_BOOK_HTL_002` | Setelah `pending` terakhir dikonfirmasi, badge tetap bernilai 2 (transisi DB/UI tetap benar). | Badge berkurang menjadi 0 setelah tidak ada pesanan `pending`. | Integration (failed), E2E (failed) |
+| 12 | Owner | Booking Grooming | `TC_BOOK_GRM_001` | Penghitung badge sidebar memasukkan `confirmed` bersama `pending` (hasil 2, seharusnya 1). | Badge menampilkan jumlah pesanan `pending` saja (1). | Integration (failed), E2E (failed) |
+| 13 | Owner | Booking Grooming | `TC_BOOK_GRM_002` | Setelah `pending` terakhir dikonfirmasi, badge tetap bernilai 2 (transisi DB/UI tetap benar). | Badge berkurang menjadi 0 setelah tidak ada pesanan `pending`. | Integration (failed), E2E (failed) |
+| 14 | Super Admin | Login | `TC_LOG_004` | Percobaan login gagal ke-5 sudah menampilkan pesan `auth.throttle`. | Percobaan gagal 1–5 menampilkan pesan `auth.failed`, lalu percobaan ke-6 yang terkena `auth.throttle`. | Integration (failed), E2E (failed) |
+| 15 | Super Admin | Manage Users | `TC_USER_004` | Penghapusan user melakukan hard delete (tanpa `SoftDeletes`): akun tanpa booking hilang permanen & browser menerima HTTP 404; akun Client dengan booking Pet Hotel gagal FK `bookings_pet_hotel_user_client_id_foreign` (`SQLSTATE[23503]`) / HTTP 500. | Penghapusan user melakukan soft delete (`deleted_at` terisi) sehingga histori booking tetap aman tanpa HTTP 404/500. | Integration (1 failed, 1 error), E2E (2 failed) |
+
+**Kendala Environment Lokal (bukan bug aplikasi — 1 TC)**:
+- `Owner · Profile Mitra · TC_PROF_003` (1 E2E failed): slug dan URL redirect subdomain baru sudah benar, tetapi cookie sesi lokal bersifat host-only (`SESSION_DOMAIN` null/kosong) sehingga tidak terbawa ke subdomain baru.
+
+### Status Cakupan 146 TC Aktif
+
+- **Terpetakan & terverifikasi otomatis**: **146 / 146 TC (100%, `missingCoverage: 0`)** pada seluruh 20 modul aktif:
+  - **Client (58/58 TC)**: Registrasi (14/14), Login (12/12), Pencarian Klinik (5/5), Reservasi (15/15), Riwayat Klinik (6/6), Profil & Suspend (6/6).
+  - **Owner (56/56 TC)**: Registrasi (7/7), Login (9/9), Dashboard (6/6), Operations (5/5), Services (5/5), Profile Mitra (5/5), Manage Staff (4/4), Bookings (15/15).
+  - **Super Admin (32/32 TC)**: Login (6/6), Dashboard (5/5), Manage Users (6/6), Manage Transaction (5/5), Manage Mitra (5/5), Verification Mitra (5/5).
+- Catatan batas cakupan eksternal: Google OAuth (`CL_MOD_01 TC_REG_002`, `CL_MOD_02 TC_LOG_003/011`) menggunakan `Http::fake()` di Integration dan pemeriksaan redirect/guard lokal di Dusk tanpa akun Google nyata; reset password memakai mail transport `array`; WhatsApp memakai `about:blank`; transaksi pembayaran memakai fixture database, bukan Midtrans sungguhan.

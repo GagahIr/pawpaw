@@ -1,6 +1,7 @@
 <?php
 
 /** Offline JUnit/Playwright renderer. It never boots Laravel or executes tests. */
+ini_set('memory_limit', '512M');
 $options = getopt('', ['run:', 'output:', 'inventory:']);
 $directories = (array) ($options['run'] ?? []);
 if ($directories === []) {
@@ -236,5 +237,6 @@ $data = ['generatedAt' => gmdate(DATE_ATOM), 'runs' => $runs,
 $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
 $html = str_replace('<!--REPORT_DATA-->', $json, file_get_contents(__DIR__.'/template.html'));
 file_put_contents($output, $html);
+unset($json, $html);
 file_put_contents(dirname($output).'/report-data.json', json_encode($data, JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR));
 fwrite(STDOUT, 'HTML '.$output.PHP_EOL);

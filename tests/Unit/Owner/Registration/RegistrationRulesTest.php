@@ -19,6 +19,47 @@ class RegistrationRulesTest extends IsolatedComponentTestCase
         ], $overrides);
     }
 
+    public function test_owner_tc_reg_003_blank_step_one_and_two_fields_fail_validation_without_database(): void
+    {
+        $validator = $this->validatorFor($this->unmountedComponent('vendor.register-form'), [
+            'vendor_name' => '',
+            'address' => '',
+            'contact' => '',
+            'email_vendor' => '',
+            'description' => '',
+            'owner_name' => '',
+            'phone_number' => '',
+            'email' => '',
+            'password' => '',
+            'agreePaymentTerms' => true,
+        ]);
+
+        $this->assertTrue($validator->fails());
+        foreach (['vendor_name', 'address', 'contact', 'email_vendor', 'owner_name', 'phone_number', 'email', 'password'] as $field) {
+            $this->assertTrue($validator->errors()->has($field), 'Expected required error for '.$field);
+        }
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function invalidFormats(): array
+    {
+        return [
+            'invalid vendor email' => ['email_vendor', 'bukan-email'],
+            'short vendor contact' => ['contact', '08123'],
+            'short owner phone' => ['phone_number', '08123'],
+            'short owner password' => ['password', 'abc12'],
+        ];
+    }
+
+    #[DataProvider('invalidFormats')]
+    public function test_owner_tc_reg_006_invalid_format_and_length_rules_reject_without_database(string $field, string $value): void
+    {
+        $validator = $this->validatorFor($this->unmountedComponent('vendor.register-form'), $this->data([$field => $value]));
+
+        $this->assertTrue($validator->fails());
+        $this->assertTrue($validator->errors()->has($field));
+    }
+
     public static function conflictingContacts(): array
     {
         return ['email' => ['email', 'mitra@example.test'], 'phone' => ['phone_number', '081111222233']];
