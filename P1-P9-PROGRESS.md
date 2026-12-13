@@ -74,7 +74,7 @@
 - `vendor/bin/pint --dirty --format agent`
 - Route payment terdaftar.
 - Route webhook terdaftar.
-- `tests/Feature/Vendor/Registration/RegisterVendorActionTest.php`
+- `tests/Feature/Owner/Registration/RegisterVendorActionTest.php`
   - 2 test passed
   - 25 assertions passed
 - PHP syntax check untuk service, action, dan controller berhasil.

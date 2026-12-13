@@ -1,0 +1,46 @@
+name: Fixed Client Modules 3, 5 and 6
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  client-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, pdo_sqlite, sqlite3, gd, intl, zip
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist
+      - name: Run isolated unit tests
+        run: vendor/bin/phpunit --testsuite Unit --group fixed-modules
+      - name: Run integration tests
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpunit --testsuite Feature --group fixed-modules
+      - run: npm ci
+        if: ${{ !cancelled() }}
+      - run: npm run build
+        if: ${{ !cancelled() }}
+      - run: npx playwright install --with-deps chromium
+        if: ${{ !cancelled() }}
+      - name: Run browser end-to-end tests
+        if: ${{ !cancelled() }}
+        run: npx playwright test --project=chromium
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: fixed-client-browser-results
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
