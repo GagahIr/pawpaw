@@ -16,8 +16,11 @@
 
 import { HSStaticMethods } from "preline/non-auto";
 import './pawpaw-animations';
+import './landing-idle-cat';
+import './clinic-animations';
 import './owner-dashboard-charts';
-import flatpickr from "flatpickr";
+import './super-admin-dashboard-charts';
+import "./booking-datepicker";
 import './../../vendor/power-components/livewire-powergrid/dist/powergrid';
 
 if (document.readyState === "loading") {

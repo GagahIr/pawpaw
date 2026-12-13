@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/Support/ClinicBookingHelpers.php';
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -13,17 +15,8 @@
 
 pest()->extend(Tests\TestCase::class)
     ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
-    ->in('Feature');
+    ->in('Feature', 'Unit/Booking');
 
-/*
-|--------------------------------------------------------------------------
-| Expectations
-|--------------------------------------------------------------------------
-|
-| When you're writing tests, you often need to check that values meet certain conditions. The
-| "expect()" function gives you access to a set of "expectations" methods that you can use
-| to assert different things. Of course, you may extend the Expectation API at any time.
-|
-*/
-
-// Custom expectations can be added here.
+pest()->extend(Tests\DuskTestCase::class)
+    // ->use(Illuminate\Foundation\Testing\DatabaseMigrations::class)
+    ->in('Browser');

@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Client\GoogleLoginController;
+use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Vendor\MidtransNotificationController;
+use App\Http\Middleware\CheckFakeBookingLimit;
 use App\Http\Middleware\EnsureClient;
 use App\Http\Middleware\EnsureSuperAdmin;
 use App\Http\Middleware\EnsureVendorPaidSubscription;
@@ -15,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 $domain = config('app.domain');
 
 Route::domain($domain)->group(function () {
-    Route::get('/', fn () => view('landing_page.pages.home'))->name('landing_page');
+    Route::get('/', LandingPageController::class)->name('landing_page');
     Route::get('/terms-and-privacy', fn () => view('landing_page.pages.terms-and-privacy'))->name('terms-and-privacy');
     Route::get('/terms', fn () => redirect()->route('terms-and-privacy', ['tab' => 'terms']))->name('terms');
     Route::get('/privacy', fn () => redirect()->route('terms-and-privacy', ['tab' => 'privacy']))->name('privacy');
@@ -24,11 +26,12 @@ Route::domain($domain)->group(function () {
     Route::livewire('/vendor-login', 'vendor.auth.domain');
     Route::redirect('/akun/profil', '/profile');
     Route::post('/api/midtrans/notification', [MidtransNotificationController::class, 'handle'])->name('midtrans.notification');
+    Route::get('/client-blocked-account', fn () => view('client.blocked-account'))->name('client.blocked-account');
     // Route::post('/api/midtrans/notification', [MidtransNotificationController::class, 'handle'])
     //     ->name('midtrans.notification')
     //     ->withoutMiddleware('web');
 
-    Route::middleware(['auth:client', EnsureClient::class])->group(function () {
+    Route::middleware(['auth:client', EnsureClient::class, CheckFakeBookingLimit::class])->group(function () {
         Route::livewire('/client-dashboard', 'client.dashboard.dashboard')->name('client.dashboard');
         Route::livewire('/clinic', 'client.list_clinic.list-clinic2')->name('client.clinic');
         Route::livewire('/my-bookings', 'client.my_bookings.my-bookings')->name('client.my-bookings');
@@ -47,6 +50,8 @@ Route::domain($domain)->prefix('super-admin')->name('super_admin.')->group(funct
 
     Route::middleware(['auth:web', EnsureSuperAdmin::class])->group(function () {
         Route::livewire('/dashboard', 'super_admin.dashboard.dashboard')->name('dashboard');
+        Route::livewire('/manage-users', 'super_admin.manage_user.manage-user')->name('manage_users');
+        Route::livewire('/manage-transactions', 'super_admin.manage_transaction.manage-transaction')->name('manage_transactions');
         Route::livewire('/manage-vendors', 'super_admin.manage_vendor.manage-vendor')->name('manage_vendors');
         Route::livewire('/verification-vendors', 'super_admin.verification_vendor.verification-vendor')->name('verification_vendors');
 
@@ -87,7 +92,10 @@ Route::domain('{subdomain}.'.$domain)
             Route::livewire('/admin/profile-vendor', 'vendor.profile_vendor.profile-vendor')->name('admin.profile.profile-vendor');
             Route::livewire('/admin/manage-staff', 'vendor.manage_staff.manage')->name('admin.manage_staff');
             Route::livewire('/admin/booking-clinic', 'vendor.booking_clinic.booking-clinic')->name('admin.booking-clinic');
+            Route::livewire('/admin/booking-clinic/create', 'vendor.booking_clinic.create-booking')->name('admin.booking-clinic.create');
+            Route::livewire('/admin/booking-grooming/create', 'vendor.booking_grooming.create-booking')->name('admin.booking-grooming.create');
             Route::livewire('/admin/booking-pet-hotel', 'vendor.booking_pet_hotel.booking-pet-hotel')->name('admin.booking-pet-hotel');
+            Route::livewire('/admin/booking-pet-hotel/create', 'vendor.booking_pet_hotel.create-booking')->name('admin.booking-pet-hotel.create');
             Route::livewire('/admin/booking-grooming', 'vendor.booking_grooming.booking-grooming')->name('admin.booking-grooming');
             Route::livewire('/admin/my-profile', 'vendor.owner_profile.owner-profile')->name('admin.my_profile');
 
