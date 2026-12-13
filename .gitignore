@@ -39,3 +39,8 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+.env.prod
+DESIGN.md
+export.py
+LAPORAN_ARSITEKTUR.md

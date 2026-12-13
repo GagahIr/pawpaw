@@ -16,6 +16,7 @@
     {{-- <flux:brand href="{{ route('landing_page') }}" logo="{{ asset('assets/img/pawpaw-logo.webp') }}" class="{{ $isClinicPage ? 'clinic-brand' : 'max-lg:hidden dark:hidden' }}" /> --}}
     <flux:navbar class="max-lg:hidden">
         @if ($clientUser && !$isLandingPage)
+            <flux:navbar.item href="{{ route('client.dashboard') }}">Dashboard</flux:navbar.item>
             <flux:navbar.item href="{{ route('client.clinic') }}"
                 :current="request()->routeIs('client.clinic', 'client.vendor.detail', 'client.clinic.booking')">Klinik
             </flux:navbar.item>
