@@ -92,7 +92,10 @@ Route::domain('{subdomain}.'.$domain)
             Route::livewire('/admin/profile-vendor', 'vendor.profile_vendor.profile-vendor')->name('admin.profile.profile-vendor');
             Route::livewire('/admin/manage-staff', 'vendor.manage_staff.manage')->name('admin.manage_staff');
             Route::livewire('/admin/booking-clinic', 'vendor.booking_clinic.booking-clinic')->name('admin.booking-clinic');
+            Route::livewire('/admin/booking-clinic/create', 'vendor.booking_clinic.create-booking')->name('admin.booking-clinic.create');
+            Route::livewire('/admin/booking-grooming/create', 'vendor.booking_grooming.create-booking')->name('admin.booking-grooming.create');
             Route::livewire('/admin/booking-pet-hotel', 'vendor.booking_pet_hotel.booking-pet-hotel')->name('admin.booking-pet-hotel');
+            Route::livewire('/admin/booking-pet-hotel/create', 'vendor.booking_pet_hotel.create-booking')->name('admin.booking-pet-hotel.create');
             Route::livewire('/admin/booking-grooming', 'vendor.booking_grooming.booking-grooming')->name('admin.booking-grooming');
             Route::livewire('/admin/my-profile', 'vendor.owner_profile.owner-profile')->name('admin.my_profile');
 
