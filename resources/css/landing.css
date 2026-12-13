@@ -322,3 +322,93 @@
 @media (prefers-reduced-motion: reduce) {
     .landing-idle-cat { display: none; transition: none; }
 }
+
+/* Keep the landing navigation and footer comfortable on touch screens. */
+@media (max-width: 1199px) {
+    .clinic-landing-shell [data-flux-header] .clinic-brand, .clinic-landing-shell .clinic-footer-brand > a { display: inline-flex; align-items: center; min-height: 44px; }
+    .clinic-landing-shell [data-flux-header] [data-flux-navbar-items] { min-height: 44px; }
+    .clinic-landing-shell .clinic-footer-top { padding-right: 0; gap: 24px; }
+    .clinic-landing-shell .clinic-footer-nav { gap: 0; }
+    .clinic-landing-shell .clinic-footer-nav a, .clinic-landing-shell .clinic-footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
+    .clinic-landing-shell .clinic-footer-brand p, .clinic-landing-shell .clinic-footer-cta p { font-size: .9375rem; }
+    .clinic-landing-shell .clinic-footer-actions { margin-top: 104px; }
+    .clinic-landing-shell .clinic-footer-cat { width: 120px; right: 36px; bottom: calc(100% - 16px); }
+}
+@media (max-width: 1023px) {
+    .clinic-landing-shell [data-flux-header] .clinic-brand { flex-shrink: 0; }
+    .clinic-landing-shell [data-flux-header] button { min-width: 44px; min-height: 44px; }
+    .clinic-landing-shell [data-flux-sidebar] { max-width: calc(100vw - 32px); background: #fff8f5; }
+    .clinic-landing-shell [data-flux-sidebar] :is(a, button) { min-height: 44px; }
+    .clinic-landing-shell [data-flux-sidebar] a { font-family: 'Nunito', sans-serif; }
+    .landing-hero-grid > *, .landing-features-grid > *, .landing-partners > *, .landing-faq-grid > * { min-width: 0; }
+    .landing-section { padding-block: 64px; }
+    .landing-features-grid, .landing-partners { gap: 40px; }
+    .landing-hero-grid { padding-top: 32px; }
+}
+@media (max-width: 900px) {
+    .landing-features-grid, .landing-partners, .landing-faq-grid, .landing-steps { grid-template-columns: minmax(0, 1fr); }
+    .landing-features-grid, .landing-faq-grid { gap: 28px; }
+    .landing-feature-visual { width: min(100%, 340px); margin-inline: auto; }
+    .landing-feature-visual img { width: 100%; }
+    .landing-steps li:nth-child(2) { translate: none; }
+    .landing-journey-line { display: none; }
+    .landing-product-partner { margin-top: 20px; }
+    .landing-faq-section { padding-bottom: 0; }
+    .clinic-landing-shell .clinic-footer-top { grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); }
+    .clinic-landing-shell .clinic-footer-actions { grid-template-columns: minmax(0, 1fr); gap: 88px; margin-top: 28px; }
+    .clinic-landing-shell .clinic-footer-cta { padding: 24px; }
+    .clinic-landing-shell .clinic-footer-button, .clinic-landing-shell .clinic-footer-partner-login { font-size: .9375rem; }
+    .clinic-landing-shell .clinic-footer-cat { width: 112px; right: 36px; }
+    .clinic-landing-shell .clinic-footer-bottom { flex-wrap: wrap; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+    .landing-service-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 0; }
+    .landing-service-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 24px; padding: 28px; border-radius: 36px 52px 28px 28px; }
+    .landing-service-card:nth-child(3n + 2) { translate: none; }
+    .landing-service-icon { grid-row: 1 / 5; width: 76px; height: 76px; margin: 0; }
+    .landing-service-card > p, .landing-service-action { grid-column: 2; }
+    .landing-service-card > p { margin-block: 8px 12px; }
+    .landing-service-card > .landing-service-headline { margin-bottom: 0; }
+    .landing-preview-flow { grid-template-columns: minmax(0, 1fr); }
+    .landing-preview-panel { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; padding: 22px; }
+    .landing-preview-panel > .landing-preview-icon { grid-row: 1 / 4; }
+    .landing-preview-panel > :not(.landing-preview-icon) { grid-column: 2; }
+    .landing-preview-panel h4 { margin-top: 0; }
+    .landing-steps { gap: 20px; margin-block: 32px; }
+    .landing-steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 20px; padding: 24px; }
+    .landing-steps img { grid-row: 1 / 3; margin-bottom: 0; }
+    .landing-steps h3 { padding-right: 56px; }
+    .landing-steps p { grid-column: 2; max-width: none; }
+    .landing-step-number { font-size: 2.5rem; }
+    .landing-faq-grid > div:first-child { position: relative; min-height: 220px; padding-right: 250px; }
+    .landing-faq-mascot { position: absolute; top: 0; right: 28px; width: 200px; height: 190px; margin-top: 0; }
+    .landing-faq-cat-frame > img { width: 190px; height: 190px; }
+}
+@media (max-width: 599px) {
+    .clinic-landing-shell .clinic-brand img { height: 30px; }
+    .clinic-landing-shell .clinic-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .clinic-landing-shell .clinic-footer-cta-partner { flex-direction: column; gap: 16px; }
+    .clinic-landing-shell .clinic-footer-actions { gap: 88px; }
+    .landing-hero-grid { gap: 28px; padding-block: 24px 40px; }
+    .landing-title { font-size: clamp(2rem, 8vw, 2.75rem); }
+    .landing-heading { font-size: clamp(1.875rem, 7.4vw, 2.4rem); }
+    .landing-hero-actions { align-items: stretch; flex-direction: column; gap: 8px; margin-top: 24px; }
+    .landing-hero-actions .landing-text-link { justify-content: center; }
+    .landing-hero-visual { max-width: 300px; }
+    .landing-section { padding-block: 48px; }
+    .landing-section-heading { margin-bottom: 24px; }
+    .landing-trust { gap: 12px; padding-block: 24px; }
+    .landing-trust-band > .clinic-wave { top: -16px; height: calc(100% + 32px); }
+    .landing-service-card { padding: 24px; }
+    .landing-service-icon { width: 64px; height: 64px; margin-bottom: 16px; }
+    .landing-service-icon svg { width: 34px; height: 34px; }
+    .landing-service-card h3 { font-size: 1.25rem; }
+    .landing-feature-visual { max-width: 260px; }
+    .landing-product-wrap { margin-top: 28px; }
+    .landing-onboarding { padding: 22px 20px; }
+    .landing-onboarding > h3 { padding-right: 48px; }
+    .landing-onboarding-paw { width: 36px; height: 36px; right: 18px; }
+    .landing-faq-mascot { width: 210px; height: 190px; margin-top: 24px; }
+    .landing-faq-cat-frame > img { width: 190px; height: 190px; }
+    .landing-faq-section { padding-bottom: 0; }
+}

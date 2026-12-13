@@ -8,6 +8,7 @@
 .phpunit.result.cache
 /.codex
 /tests/Browser/screenshots
+/tests/e2e/.runtime/
 /.cursor/
 /.idea
 /.nova
@@ -23,10 +24,14 @@
 /storage/*.key
 /storage/pail
 /vendor
+/tests/Browser/auth-results.xml
+/tests/Browser/screenshots/
+export.py
 _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/docs
 
 # Playwright
 node_modules/
