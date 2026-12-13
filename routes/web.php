@@ -38,7 +38,7 @@ Route::domain($domain)->group(function () {
         Route::livewire('/clinic/{slug}', 'client.vendor_detail.vendor-detail')->name('client.vendor.detail');
         Route::livewire('/clinic/booking/{slug}', 'client.booking.booking')->name('client.clinic.booking');
         Route::livewire('/profile', 'client.profile_client.profile-client')->name('client.profile');
-        Route::livewire('/history', 'client.history.history')->name('client.history');
+        // Route::livewire('/history', 'client.history.history')->name('client.history');
     });
 });
 
